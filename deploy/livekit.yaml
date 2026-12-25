@@ -1,0 +1,14 @@
+# /etc/sehne/livekit.yaml. Açar və sirr /etc/sehne/env faylındakı LIVEKIT_API_KEY və LIVEKIT_API_SECRET ilə eyni olmalıdır.
+port: 7880
+bind_addresses: ['127.0.0.1']
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  use_external_ip: true
+keys:
+  sehne: BURAYA_LIVEKIT_API_SECRET
+webhook:
+  api_key: sehne
+  urls: ['http://127.0.0.1:4000/api/v1/lessons/webhook']
+logging:
+  level: warn

@@ -1,0 +1,18 @@
+[Unit]
+Description=Sehne video server (LiveKit)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=sehne
+Group=sehne
+ExecStart=/usr/local/bin/livekit-server --config /etc/sehne/livekit.yaml
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

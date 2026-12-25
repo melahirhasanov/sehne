@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.next/
+.data/
+.env
+*.tsbuildinfo
+next-env.d.ts
+apps/api/src/generated/
+.impeccable/
+*.log
+apps/web/public/excalidraw/

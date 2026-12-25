@@ -1,0 +1,15 @@
+[Unit]
+Description=Sehne saglamliq yoxlamasi
+
+[Service]
+Type=oneshot
+User=sehne
+Group=sehne
+EnvironmentFile=/etc/sehne/env
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+WorkingDirectory=/srv/sehne/app
+ExecStart=/usr/bin/node scripts/watch.mjs
+ReadWritePaths=/srv/sehne/backup

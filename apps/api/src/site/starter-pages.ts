@@ -1,0 +1,41 @@
+import type { Localized } from '@sehne/shared';
+
+/** İlk mətnlər saytın necə işlədiyini yazır, uydurma məlumat yoxdur. Admin paneldən dəyişilir, hüquqi hissəyə hüquqşünas baxmalıdır. */
+export const STARTER_PAGES: { slug: string; title: Localized; body: Localized; visible: boolean; inMenu: boolean; position: number }[] = [
+  {
+    slug: 'haqqimizda', visible: true, inMenu: false, position: 1,
+    title: { az: 'Haqqımızda', ru: 'О нас', en: 'About us' },
+    body: {
+      az: `Səhnə Bakıda canlı görüşləri və kursları bir yerə yığır: tanınmış qonaqlarla söhbətlər, imza günləri, seminarlar və ingilis dili dərsləri.\n\nBileti burada alırsan, sualını telefondan verirsən, tədbirdən sonra foto və videonu arxivdə tapırsan. Kursda isə dərs, tapşırıq, quiz və qiymətlər bir kabinetdədir.\n\n## Öz tədbirini keçirmək istəyirsən?\nFikrini "Tədbir təşkil et" səhifəsində yaz. Qonaq, məkan və bilet işini birlikdə qurarıq.`,
+      ru: `Səhnə собирает в одном месте живые встречи и курсы в Баку: разговоры с известными гостями, автограф-сессии, семинары и уроки английского.\n\nЗдесь можно купить билет, задать вопрос с телефона, а после события найти фото и видео в архиве. На курсах уроки, задания, тесты и оценки собраны в одном кабинете.\n\n## Хотите провести своё событие?\nОпишите идею на странице «Организовать событие». Гостя, площадку и билеты организуем вместе.`,
+      en: `Səhnə brings live talks and courses in Baku together: conversations with well-known guests, book signings, seminars and English lessons.\n\nYou buy a ticket here, ask your question from your phone, and find photos and videos in the archive afterwards. On our courses, lessons, assignments, quizzes and grades live in one place.\n\n## Want to run your own event?\nDescribe it on the "Organise an event" page. We will sort out the guest, the venue and the tickets together.`,
+    },
+  },
+  {
+    slug: 'elaqe', visible: true, inMenu: false, position: 2,
+    title: { az: 'Əlaqə', ru: 'Контакты', en: 'Contact' },
+    body: {
+      az: `Bilet, qaytarma və ya kurs haqqında sualın varsa, bizə yaz.\n\nBilet haqqında yazanda sifariş nömrəsini əlavə et: S- ilə başlayır və məktubda yazılıb.`,
+      ru: `Напишите нам, если есть вопрос о билете, возврате или курсе.\n\nВ вопросе о билете укажите номер заказа: он начинается с S- и есть в письме.`,
+      en: `Write to us with any question about a ticket, a refund or a course.\n\nFor tickets, include the order number. It starts with S- and is in your email.`,
+    },
+  },
+  {
+    slug: 'qaydalar', visible: true, inMenu: false, position: 3,
+    title: { az: 'Qaydalar', ru: 'Правила', en: 'Rules' },
+    body: {
+      az: `## Bilet\n- Ödəniş bitənə qədər yer sənin üçün müvəqqəti saxlanılır.\n- Bilet e-poçtuna PDF kimi gəlir. Girişdə telefondan QR kodu göstərmək kifayətdir.\n- Bileti başqasına ötürə bilərsən. Ötürəndən sonra köhnə QR işləmir.\n\n## Qaytarma\n- Qaytarma şərti hər tədbirin öz səhifəsində yazılıb.\n- Tədbir ləğv olunsa, xəbər e-poçtuna gəlir və sifariş səhifəsindən pulu geri istəyirsən.\n\n## Onlayn görüş\n- Bir biletlə eyni vaxtda bir cihazdan qoşulmaq olur.\n- Aparıcı qaydanı pozan iştirakçını görüşdən çıxara bilər.\n\n## Sual və səsvermə\n- Sual vermək üçün ad yazmaq məcburi deyil.\n- Təhqir və reklam göstərilmir.\n\n## Kurs\n- Ortalama balın necə hesablandığı şagirdin qiymət səhifəsində göstərilir.\n- Sertifikat və diplom kursun sonunda bala görə verilir.`,
+      ru: `## Билет\n- Пока вы оплачиваете, место временно закреплено за вами.\n- Билет приходит на почту в PDF. На входе достаточно показать QR-код с телефона.\n- Билет можно передать другому человеку. После этого старый QR-код не действует.\n\n## Возврат\n- Условия возврата указаны на странице каждого события.\n- Если событие отменят, мы напишем на почту, а деньги можно запросить на странице заказа.\n\n## Онлайн-встреча\n- По одному билету можно подключиться с одного устройства одновременно.\n- Ведущий может удалить участника, который нарушает правила.\n\n## Вопросы и голосование\n- Чтобы задать вопрос, имя указывать не обязательно.\n- Оскорбления и реклама не показываются.\n\n## Курс\n- Как считается средний балл, показано на странице оценок ученика.\n- Сертификат или диплом выдаётся в конце курса в зависимости от балла.`,
+      en: `## Tickets\n- Your place is held for a short time while you pay.\n- The ticket arrives by email as a PDF. Showing the QR code on your phone is enough at the entrance.\n- You can transfer a ticket to someone else. The old QR code then stops working.\n\n## Refunds\n- Refund terms are written on each event page.\n- If an event is cancelled, we email you and you request the refund on your order page.\n\n## Online meetings\n- One ticket works on one device at a time.\n- The host can remove anyone who breaks the rules.\n\n## Questions and polls\n- You do not have to give a name to ask a question.\n- Insults and adverts are not shown.\n\n## Courses\n- The student's grades page shows how the average is worked out.\n- A certificate or diploma is awarded at the end of the course, depending on the score.`,
+    },
+  },
+  {
+    slug: 'mexfilik', visible: true, inMenu: false, position: 4,
+    title: { az: 'Məxfilik', ru: 'Конфиденциальность', en: 'Privacy' },
+    body: {
+      az: `## Nəyi saxlayırıq\n- Bilet alanda: ad, e-poçt, sifariş və formada yazdığın cavablar.\n- Kursda: hesab, davamiyyət, tapşırıqlar, quiz cavabları və qiymətlər.\n- Sual və səsvermədə: yazdığın mətn və təsadüfi nömrə. Bu nömrə adınla və hesabınla bağlı deyil, yalnız iki dəfə səs verməmək üçündür.\n- Təhlükəsizlik üçün: girişlərin vaxtı, cihazı və IP ünvanı.\n\n## Nəyi saxlamırıq\n- Kart nömrəsi və CVV bizə gəlmir.\n- "Kimi görmək istəyirsən?" bölməsində yazdığın e-poçt xəbər göndərilən kimi silinir.\n\n## Kim görür\n- Şagirdin qiymətlərini özü, müəllimi, valideyni və kursu idarə edən işçi görür.\n- Sertifikatdakı adı və nəticəni sənədin nömrəsini bilən hər kəs yoxlaya bilər.\n- 18 yaşdan kiçik şagird dərsin video yazısına valideyn razılığı olmadan düşmür.\n\n## Kuki\n- Yalnız giriş, seçdiyin dil və rejim, bir də səsvermə üçün kuki işlədirik. Reklam və izləmə kukisi yoxdur.\n\n## Məlumatını silmək\n- Əlaqə səhifəsindəki ünvana yaz.`,
+      ru: `## Что мы храним\n- При покупке билета: имя, почту, заказ и ответы из формы.\n- На курсе: аккаунт, посещаемость, задания, ответы на тесты и оценки.\n- В вопросах и голосовании: ваш текст и случайный номер. Он не связан с именем или аккаунтом и нужен только для того, чтобы не голосовать дважды.\n- Для безопасности: время входа, устройство и IP-адрес.\n\n## Чего мы не храним\n- Номер карты и CVV к нам не попадают.\n- Почта из раздела «Кого вы хотите увидеть?» удаляется сразу после уведомления.\n\n## Кто это видит\n- Оценки ученика видят он сам, учитель, родитель и сотрудник, который ведёт курс.\n- Имя и результат в сертификате может проверить каждый, кто знает номер документа.\n- Ученик младше 18 лет не попадает в видеозапись урока без согласия родителя.\n\n## Cookie\n- Мы используем cookie только для входа, выбранного языка и темы, а также голосования. Рекламных и отслеживающих cookie нет.\n\n## Удаление данных\n- Напишите на адрес со страницы контактов.`,
+      en: `## What we store\n- When you buy a ticket: your name, email, order and the answers you give in the form.\n- On a course: your account, attendance, assignments, quiz answers and grades.\n- In questions and polls: your text and a random number. It is not linked to your name or account and only stops people voting twice.\n- For security: sign-in times, device and IP address.\n\n## What we do not store\n- Your card number and CVV never reach us.\n- An email left in "Who would you like to see?" is deleted once the notification is sent.\n\n## Who can see it\n- A student's grades are visible to the student, their teacher, their parent and the staff member running the course.\n- Anyone who knows a certificate number can check the name and result on it.\n- Students under 18 do not appear in lesson recordings without a parent's consent.\n\n## Cookies\n- We only use cookies for signing in, your language and theme, and voting. There are no advertising or tracking cookies.\n\n## Deleting your data\n- Write to the address on the contact page.`,
+    },
+  },
+];

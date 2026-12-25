@@ -1,0 +1,1690 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Admin paneldən dəyişilən sayt parametrləri. Digər cədvəllər öz mərhələsində əlavə olunur.
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+model User {
+  id              String    @id @default(uuid(7)) @db.Uuid
+  /// Həmişə kiçik hərflərlə
+  email           String    @unique
+  name            String
+  /// Argon2id. Dəvət qəbul olunana qədər boşdur.
+  passwordHash    String?
+  emailVerifiedAt DateTime? @db.Timestamptz(3)
+  blockedAt       DateTime? @db.Timestamptz(3)
+  lastLoginAt     DateTime? @db.Timestamptz(3)
+  /// AES-256-GCM ilə şifrələnib
+  mfaSecret       String?
+  mfaEnabledAt    DateTime? @db.Timestamptz(3)
+  /// Eyni kod iki dəfə işləməsin
+  mfaLastStep     Int?
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
+
+  roles         UserRole[]
+  sessions      Session[]
+  tokens        AuthToken[]
+  recoveryCodes RecoveryCode[]
+  children      ParentStudent[]    @relation("parent")
+  parents       ParentStudent[]    @relation("student")
+  actions       AuditLog[]
+  requestNotes  EventRequestNote[]
+  teaches       GroupTeacher[]
+  enrollments   Enrollment[]
+  posts         Announcement[]
+  comments      PostComment[]
+  submissions   Submission[]
+  attendance    Attendance[]
+  courseFiles   CourseFile[]
+  bank          BankQuestion[]
+  attempts      Attempt[]
+  quizExtras    QuizStudent[]
+  lessonGuests  LessonGuest[]
+  presence      LessonPresence[]
+  messages      LessonMessage[]
+  votes         LessonVote[]
+  consent       RecordingConsent?
+  changed       AttendanceChange[] @relation("changed")
+  changes       AttendanceChange[] @relation("changer")
+  /// Bildirişlər e-poçta da gəlsin
+  mailNotices   Boolean            @default(true)
+  /// Valideynə həftəlik xülasə
+  mailWeekly    Boolean            @default(true)
+  notifications Notification[]
+  certificates  Certificate[]
+  invoices      Invoice[]
+  practice      PracticeAnswer[]
+  hosts         MeetingHost[]
+}
+
+model Role {
+  key         String     @id
+  permissions String[]
+  updatedAt   DateTime   @updatedAt @db.Timestamptz(3)
+  users       UserRole[]
+}
+
+model UserRole {
+  userId  String @db.Uuid
+  roleKey String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role    Role   @relation(fields: [roleKey], references: [key], onDelete: Restrict)
+
+  @@id([userId, roleKey])
+  @@index([roleKey])
+}
+
+model Session {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  userId       String    @db.Uuid
+  /// Yenilənmə açarının SHA-256 heşi. Açarın özü yalnız cookie-dədir.
+  refreshHash  String    @unique
+  previousHash String?   @unique
+  rotatedAt    DateTime  @default(now()) @db.Timestamptz(3)
+  mfaPending   Boolean   @default(false)
+  userAgent    String
+  ip           String
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  lastSeenAt   DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt    DateTime  @db.Timestamptz(3)
+  revokedAt    DateTime? @db.Timestamptz(3)
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Admin bu istifadəçinin gözü ilə baxır. Yalnız oxumaq olur.
+  viewAsId    String?   @db.Uuid
+  viewAsUntil DateTime? @db.Timestamptz(3)
+
+  @@index([userId])
+}
+
+enum AuthTokenKind {
+  INVITE
+  RESET
+}
+
+model AuthToken {
+  id        String        @id @default(uuid(7)) @db.Uuid
+  userId    String        @db.Uuid
+  kind      AuthTokenKind
+  tokenHash String        @unique
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime      @db.Timestamptz(3)
+  usedAt    DateTime?     @db.Timestamptz(3)
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model RecoveryCode {
+  id       String    @id @default(uuid(7)) @db.Uuid
+  userId   String    @db.Uuid
+  codeHash String
+  usedAt   DateTime? @db.Timestamptz(3)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, codeHash])
+}
+
+model ParentStudent {
+  parentId  String @db.Uuid
+  studentId String @db.Uuid
+  parent    User   @relation("parent", fields: [parentId], references: [id], onDelete: Cascade)
+  student   User   @relation("student", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([parentId, studentId])
+  @@index([studentId])
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime @db.Timestamptz(3)
+}
+
+/// Yalnız əlavə olunur. Dəyişmək və silmək bazada trigger ilə bağlanıb.
+model AuditLog {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  at         DateTime @default(now()) @db.Timestamptz(3)
+  actorId    String?  @db.Uuid
+  action     String
+  targetType String?
+  targetId   String?
+  before     Json?
+  after      Json?
+  ip         String
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([at])
+  @@index([action, at])
+  @@index([actorId, at])
+  @@index([targetId, at])
+}
+
+enum EventFormat {
+  LIVE
+  ONLINE
+  HYBRID
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+}
+
+/// Localized sahələr: { az, ru, en }. searchText axtarış üçün sadələşdirilmiş mətndir (shared/locale.ts, fold).
+model EventType {
+  id         String         @id @default(uuid(7)) @db.Uuid
+  slug       String         @unique
+  name       Json
+  searchText String
+  position   Int            @default(0)
+  events     Event[]
+  requests   EventRequest[]
+}
+
+model Venue {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  name       Json
+  address    Json
+  lat        Float?
+  lng        Float?
+  searchText String
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+  halls      Hall[]
+  events     Event[]
+}
+
+model Hall {
+  id       String         @id @default(uuid(7)) @db.Uuid
+  venueId  String         @db.Uuid
+  name     Json
+  capacity Int
+  position Int            @default(0)
+  venue    Venue          @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  events   Event[]
+  sessions EventSession[]
+
+  @@index([venueId])
+}
+
+model MediaFile {
+  id          String         @id @default(uuid(7)) @db.Uuid
+  width       Int
+  height      Int
+  /// Diskdəki ölçülər: <id>-<en>.webp
+  widths      Int[]
+  alt         Json
+  createdAt   DateTime       @default(now()) @db.Timestamptz(3)
+  events      Event[]
+  speakers    Speaker[]
+  archives    ArchivePhoto[]
+  coursePages CoursePage[]
+}
+
+model Speaker {
+  id         String          @id @default(uuid(7)) @db.Uuid
+  slug       String          @unique
+  name       Json
+  role       Json
+  bio        Json
+  links      Json
+  visible    Boolean         @default(true)
+  photoId    String?         @db.Uuid
+  searchText String
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime        @updatedAt @db.Timestamptz(3)
+  photo      MediaFile?      @relation(fields: [photoId], references: [id], onDelete: SetNull)
+  events     EventSpeaker[]
+  sessions   EventSession[]
+  private    SpeakerPrivate?
+
+  wishes Wish[]
+
+  @@index([photoId])
+}
+
+/// Ayrıca cədvəldir ki, müqavilə və qonorar təsadüfən açıq cavaba düşməsin.
+model SpeakerPrivate {
+  speakerId String  @id @db.Uuid
+  contract  String
+  /// qəpik
+  fee       Int?
+  technical String
+  speaker   Speaker @relation(fields: [speakerId], references: [id], onDelete: Cascade)
+}
+
+model Event {
+  id            String      @id @default(uuid(7)) @db.Uuid
+  slug          String      @unique
+  status        EventStatus @default(DRAFT)
+  format        EventFormat @default(LIVE)
+  title         Json
+  summary       Json
+  description   Json
+  refund        Json
+  cancelReason  Json
+  faq           Json
+  sponsors      Json
+  startsAt      DateTime?   @db.Timestamptz(3)
+  endsAt        DateTime?   @db.Timestamptz(3)
+  ageLimit      Int?
+  /// Saytda bu vaxtdan görünür
+  publishAt     DateTime?   @db.Timestamptz(3)
+  /// Bir dəfə dərc olunandan sonra ünvan dəyişmir
+  everPublished Boolean     @default(false)
+  /// İki nəfər eyni anda redaktə edəndə biri digərinin işini silməsin
+  version       Int         @default(0)
+  searchText    String
+  typeId        String      @db.Uuid
+  venueId       String?     @db.Uuid
+  hallId        String?     @db.Uuid
+  coverId       String?     @db.Uuid
+  createdAt     DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime    @updatedAt @db.Timestamptz(3)
+  deletedAt     DateTime?   @db.Timestamptz(3)
+
+  type        EventType       @relation(fields: [typeId], references: [id], onDelete: Restrict)
+  venue       Venue?          @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  hall        Hall?           @relation(fields: [hallId], references: [id], onDelete: Restrict)
+  cover       MediaFile?      @relation(fields: [coverId], references: [id], onDelete: SetNull)
+  speakers    EventSpeaker[]
+  sessions    EventSession[]
+  sales       EventSales?
+  ticketTypes TicketType[]
+  orders      Order[]
+  tickets     Ticket[]
+  waitlist    WaitlistEntry[]
+  promos      PromoCode[]
+  signing     SigningDay?
+  archive     EventArchive?
+
+  live      EventLive?
+  questions EventQuestion[]
+  polls     EventPoll[]
+  meeting   Meeting?
+
+  @@index([status, publishAt, startsAt])
+  @@index([typeId])
+  @@index([venueId])
+  @@index([hallId])
+  @@index([coverId])
+}
+
+model EventSpeaker {
+  eventId   String  @db.Uuid
+  speakerId String  @db.Uuid
+  position  Int
+  event     Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  speaker   Speaker @relation(fields: [speakerId], references: [id], onDelete: Restrict)
+
+  @@id([eventId, speakerId])
+  @@index([speakerId])
+}
+
+/// Proqramın bir hissəsi
+model EventSession {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  eventId   String    @db.Uuid
+  startsAt  DateTime  @db.Timestamptz(3)
+  endsAt    DateTime? @db.Timestamptz(3)
+  title     Json
+  hallId    String?   @db.Uuid
+  speakerId String?   @db.Uuid
+  event     Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  hall      Hall?     @relation(fields: [hallId], references: [id], onDelete: Restrict)
+  speaker   Speaker?  @relation(fields: [speakerId], references: [id], onDelete: SetNull)
+
+  @@index([eventId, startsAt])
+  @@index([hallId])
+  @@index([speakerId])
+}
+
+enum SalesMode {
+  OPEN
+  APPROVAL
+  INVITE
+}
+
+enum OrderStatus {
+  PENDING
+  REVIEW
+  PAID
+  EXPIRED
+  CANCELLED
+  REJECTED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
+enum RefundStatus {
+  REQUESTED
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  REJECTED
+}
+
+enum DiscountKind {
+  PERCENT
+  AMOUNT
+}
+
+enum WaitlistStatus {
+  WAITING
+  OFFERED
+}
+
+/// Tədbirin satış qaydaları. Sətir yoxdursa, satış hələ qurulmayıb.
+model EventSales {
+  eventId     String    @id @db.Uuid
+  mode        SalesMode @default(OPEN)
+  inviteCode  String
+  waitlist    Boolean   @default(true)
+  refundHours Int?      @default(24)
+  questions   Json
+  event       Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+model TicketType {
+  id          String          @id @default(uuid(7)) @db.Uuid
+  eventId     String          @db.Uuid
+  name        Json
+  description Json
+  /// qəpik
+  price       Int
+  quantity    Int
+  /// Saxlanan və satılan yerlər. Miqrasiyada CHECK var: taken heç vaxt quantity-ni keçmir.
+  taken       Int             @default(0)
+  minPerOrder Int             @default(1)
+  maxPerOrder Int             @default(10)
+  salesFrom   DateTime?       @db.Timestamptz(3)
+  salesTo     DateTime?       @db.Timestamptz(3)
+  active      Boolean         @default(true)
+  /// İmza günündə: qiymətə kitab da daxildir, məkanda verilir
+  withBook    Boolean         @default(false)
+  position    Int             @default(0)
+  event       Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  items       OrderItem[]
+  tickets     Ticket[]
+  waitlist    WaitlistEntry[]
+
+  @@index([eventId])
+}
+
+model PromoCode {
+  id      String       @id @default(uuid(7)) @db.Uuid
+  code    String       @unique
+  eventId String?      @db.Uuid
+  kind    DiscountKind
+  value   Int
+  maxUses Int?
+  used    Int          @default(0)
+  endsAt  DateTime?    @db.Timestamptz(3)
+  active  Boolean      @default(true)
+  event   Event?       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  orders  Order[]
+
+  @@index([eventId])
+}
+
+model Order {
+  id         String         @id @default(uuid(7)) @db.Uuid
+  number     String         @unique
+  eventId    String         @db.Uuid
+  status     OrderStatus
+  locale     String
+  buyerName  String
+  buyerEmail String
+  searchText String
+  /// [{ label, answer }]
+  answers    Json
+  subtotal   Int
+  discount   Int
+  total      Int
+  promoId    String?        @db.Uuid
+  /// İmza günündə seçilən vaxt. Yer yalnız PENDING və PAID vəziyyətində tutulur.
+  slotId     String?        @db.Uuid
+  isDemo     Boolean
+  expiresAt  DateTime?      @db.Timestamptz(3)
+  paidAt     DateTime?      @db.Timestamptz(3)
+  createdAt  DateTime       @default(now()) @db.Timestamptz(3)
+  event      Event          @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  promo      PromoCode?     @relation(fields: [promoId], references: [id], onDelete: Restrict)
+  slot       SigningSlot?   @relation(fields: [slotId], references: [id], onDelete: SetNull)
+  items      OrderItem[]
+  tickets    Ticket[]
+  payments   Payment[]
+  refunds    Refund[]
+  waitlist   WaitlistEntry?
+  mails      MailJob[]
+
+  @@index([eventId, status])
+  @@index([status, expiresAt])
+  @@index([buyerEmail])
+  @@index([promoId])
+  @@index([slotId])
+}
+
+model OrderItem {
+  orderId      String     @db.Uuid
+  ticketTypeId String     @db.Uuid
+  quantity     Int
+  /// Alış anındakı qiymət, qəpik
+  price        Int
+  order        Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  ticketType   TicketType @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
+
+  @@id([orderId, ticketTypeId])
+  @@index([ticketTypeId])
+}
+
+model Ticket {
+  id            String       @id @default(uuid(7)) @db.Uuid
+  orderId       String       @db.Uuid
+  eventId       String       @db.Uuid
+  ticketTypeId  String       @db.Uuid
+  /// Təsadüfi və imzalı. Ötürüləndə dəyişir, köhnə QR işləmir.
+  code          String       @unique
+  holderName    String
+  holderEmail   String
+  searchText    String
+  /// Endirimdən sonra bu biletə düşən məbləğ, qəpik
+  price         Int
+  transferredAt DateTime?    @db.Timestamptz(3)
+  cancelledAt   DateTime?    @db.Timestamptz(3)
+  checkedInAt   DateTime?    @db.Timestamptz(3)
+  refundId      String?      @db.Uuid
+  slotId        String?      @db.Uuid
+  /// İmza növbəsinin nömrəsi. Tədbir daxilində təkrarlanmır, verildikdən sonra dəyişmir.
+  queueNumber   Int?
+  signing       SigningState @default(WAITING)
+  /// Kitaba yazılacaq ad
+  dedication    String       @default("")
+  calledAt      DateTime?    @db.Timestamptz(3)
+  signedAt      DateTime?    @db.Timestamptz(3)
+  /// "Növbən yaxınlaşır" məktubu bir dəfə gedir
+  nearSentAt    DateTime?    @db.Timestamptz(3)
+  bookGivenAt   DateTime?    @db.Timestamptz(3)
+  order         Order        @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  event         Event        @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  ticketType    TicketType   @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
+  refund        Refund?      @relation(fields: [refundId], references: [id], onDelete: SetNull)
+  slot          SigningSlot? @relation(fields: [slotId], references: [id], onDelete: SetNull)
+  scans         CheckIn[]
+
+  /// Onlayn zala birinci giriş. Qapıdakı yoxlanışa təsir etmir.
+  joinedAt    DateTime?     @db.Timestamptz(3)
+  certificate Certificate?
+  guest       MeetingGuest?
+
+  @@unique([eventId, queueNumber])
+  @@index([orderId])
+  @@index([eventId, checkedInAt])
+  @@index([ticketTypeId])
+  @@index([refundId])
+  @@index([holderEmail])
+  @@index([slotId])
+}
+
+/// Kart məlumatı saxlanmır: yalnız provayderin verdiyi istinad.
+model Payment {
+  id        String        @id @default(uuid(7)) @db.Uuid
+  /// Bilet sifarişi və ya kurs haqqı: ikisindən biri doludur
+  orderId   String?       @db.Uuid
+  invoiceId String?       @db.Uuid
+  provider  String
+  ref       String        @unique
+  url       String?
+  amount    Int
+  status    PaymentStatus @default(PENDING)
+  isDemo    Boolean
+  /// Provayderin göstərdiyi son 4 rəqəm
+  card      String?
+  failure   String?
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  settledAt DateTime?     @db.Timestamptz(3)
+  invoice   Invoice?      @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+  order     Order?        @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  refunds   Refund[]
+
+  @@index([orderId])
+  @@index([invoiceId])
+}
+
+model Refund {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  orderId   String?      @db.Uuid
+  paymentId String       @db.Uuid
+  amount    Int
+  status    RefundStatus
+  reason    String
+  isDemo    Boolean
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+  settledAt DateTime?    @db.Timestamptz(3)
+  order     Order?       @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  payment   Payment      @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  tickets   Ticket[]
+
+  @@index([orderId])
+  @@index([paymentId])
+  @@index([status])
+}
+
+model WaitlistEntry {
+  id           String         @id @default(uuid(7)) @db.Uuid
+  eventId      String         @db.Uuid
+  ticketTypeId String         @db.Uuid
+  name         String
+  email        String
+  quantity     Int
+  locale       String
+  answers      Json
+  status       WaitlistStatus @default(WAITING)
+  orderId      String?        @unique @db.Uuid
+  createdAt    DateTime       @default(now()) @db.Timestamptz(3)
+  event        Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticketType   TicketType     @relation(fields: [ticketTypeId], references: [id], onDelete: Cascade)
+  order        Order?         @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([ticketTypeId, status, createdAt])
+  @@index([eventId])
+}
+
+/// Hər oxutma. clientId telefonda yaranır: internet kəsilib təkrar göndəriləndə ikinci dəfə sayılmır.
+model CheckIn {
+  clientId  String    @id @db.Uuid
+  eventId   String    @db.Uuid
+  ticketId  String?   @db.Uuid
+  actorId   String    @db.Uuid
+  result    String
+  /// Köhnə girişin vaxtı (sarı) və ya bu girişin vaxtı (yaşıl)
+  at        DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  ticket    Ticket?   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId])
+  @@index([eventId])
+}
+
+/// Məktub sifarişlə eyni tranzaksiyada növbəyə düşür, poçt serveri işləməsə, sonra yenidən göndərilir.
+model MailJob {
+  id       String    @id @default(uuid(7)) @db.Uuid
+  kind     String
+  orderId  String?   @db.Uuid
+  /// kind-ə görə: ticketId, amount, requestId
+  data     Json
+  attempts Int       @default(0)
+  nextAt   DateTime  @default(now()) @db.Timestamptz(3)
+  sentAt   DateTime? @db.Timestamptz(3)
+  order    Order?    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([sentAt, nextAt])
+  @@index([orderId])
+}
+
+enum SigningState {
+  WAITING
+  CALLED
+  DONE
+  SKIPPED
+}
+
+/// İmza günü rejimi. Sətir yoxdursa, tədbirdə imza növbəsi yoxdur.
+model SigningDay {
+  eventId     String        @id @db.Uuid
+  /// Yalnız girişdə bileti oxudulanlar çağırılır
+  arrivedOnly Boolean       @default(true)
+  paused      Boolean       @default(false)
+  event       Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  slots       SigningSlot[]
+}
+
+model SigningSlot {
+  id          String     @id @default(uuid(7)) @db.Uuid
+  eventId     String     @db.Uuid
+  startsAt    DateTime   @db.Timestamptz(3)
+  endsAt      DateTime   @db.Timestamptz(3)
+  capacity    Int
+  /// Saxlanan və satılan yerlər. Miqrasiyada CHECK var: taken heç vaxt capacity-ni keçmir.
+  taken       Int        @default(0)
+  /// Bu vaxta ayrılan nömrələr: firstNumber-dən başlayaraq numbers qədər
+  firstNumber Int
+  numbers     Int
+  day         SigningDay @relation(fields: [eventId], references: [eventId], onDelete: Cascade)
+  orders      Order[]
+  tickets     Ticket[]
+
+  @@index([eventId, startsAt])
+}
+
+/// Keçmiş tədbirin foto, video və təqdimatları
+model EventArchive {
+  eventId   String         @id @db.Uuid
+  visible   Boolean        @default(false)
+  text      Json
+  /// [{ title, url }]
+  videos    Json
+  updatedAt DateTime       @updatedAt @db.Timestamptz(3)
+  event     Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  photos    ArchivePhoto[]
+  files     ArchiveFile[]
+}
+
+model ArchivePhoto {
+  eventId  String       @db.Uuid
+  mediaId  String       @db.Uuid
+  position Int
+  archive  EventArchive @relation(fields: [eventId], references: [eventId], onDelete: Cascade)
+  media    MediaFile    @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, mediaId])
+  @@index([mediaId])
+}
+
+/// PDF diskdədir: <MEDIA_DIR>/files/<id>.pdf
+model ArchiveFile {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  eventId   String       @db.Uuid
+  size      Int
+  title     Json
+  /// null: yüklənib, amma hələ yadda saxlanmayıb
+  position  Int?
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+  archive   EventArchive @relation(fields: [eventId], references: [eventId], onDelete: Cascade)
+
+  @@index([eventId])
+}
+
+enum RequestStatus {
+  NEW
+  TALKING
+  AGREED
+  CLOSED
+}
+
+/// "Tədbir təşkil et" formasından gələn müraciət
+model EventRequest {
+  id          String             @id @default(uuid(7)) @db.Uuid
+  status      RequestStatus      @default(NEW)
+  name        String
+  email       String
+  phone       String
+  typeId      String?            @db.Uuid
+  /// Boşdursa, tarix hələ dəqiq deyil
+  day         DateTime?          @db.Date
+  guests      Int
+  budget      String
+  wantedGuest String
+  services    String[]
+  message     String
+  locale      String
+  searchText  String
+  createdAt   DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime           @updatedAt @db.Timestamptz(3)
+  type        EventType?         @relation(fields: [typeId], references: [id], onDelete: SetNull)
+  notes       EventRequestNote[]
+
+  @@index([status, createdAt])
+  @@index([typeId])
+}
+
+/// İşçilərin daxili qeydi, müraciət edənə görünmür
+model EventRequestNote {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  requestId String       @db.Uuid
+  authorId  String?      @db.Uuid
+  text      String
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+  request   EventRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  author    User?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([requestId])
+  @@index([authorId])
+}
+
+enum WorkCategory {
+  ASSIGNMENT
+  QUIZ
+  EXAM
+}
+
+enum LatePolicy {
+  ACCEPT
+  PENALTY
+  CLOSED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  LATE
+  LEFT_EARLY
+  ABSENT
+  EXCUSED
+}
+
+model Course {
+  id             String              @id @default(uuid(7)) @db.Uuid
+  name           String
+  description    String
+  searchText     String
+  archivedAt     DateTime?           @db.Timestamptz(3)
+  createdAt      DateTime            @default(now()) @db.Timestamptz(3)
+  groups         CourseGroup[]
+  /// Kursun sonunda sənəd verilir. Hansı sənəd, bala görə: passPercent sertifikat, diplomaPercent diplom.
+  certificates   Boolean             @default(true)
+  passPercent    Int                 @default(60)
+  diplomaPercent Int                 @default(85)
+  page           CoursePage?
+  applications   CourseApplication[]
+}
+
+model CourseGroup {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  courseId   String    @db.Uuid
+  name       String
+  startsOn   DateTime  @db.Date
+  endsOn     DateTime  @db.Date
+  /// Şkala, çəkilər və davamiyyət balları (shared/courses.ts, policySchema)
+  policy     Json
+  /// Boşdursa, kodla qoşulmaq bağlıdır
+  joinCode   String?   @unique
+  archivedAt DateTime? @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  course      Course         @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  teachers    GroupTeacher[]
+  enrollments Enrollment[]
+  rules       ScheduleRule[]
+  lessons     Lesson[]
+  posts       Announcement[]
+  materials   Material[]
+  assignments Assignment[]
+
+  /// Aylıq haqq, qəpik. Boşdursa, pulsuzdur.
+  monthlyFee   Int?
+  /// Ayın hansı gününə qədər ödənilməlidir
+  feeDay       Int           @default(5)
+  invoices     Invoice[]
+  certificates Certificate[]
+
+  @@index([courseId])
+}
+
+model GroupTeacher {
+  groupId   String      @db.Uuid
+  teacherId String      @db.Uuid
+  group     CourseGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  teacher   User        @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  /// Bir dərsə görə müəllimə çatan məbləğ, qəpik
+  lessonFee Int @default(0)
+
+  @@id([groupId, teacherId])
+  @@index([teacherId])
+}
+
+/// Çıxan şagirdin işləri qalır, yenidən qoşulanda geri gəlir.
+model Enrollment {
+  groupId   String      @db.Uuid
+  studentId String      @db.Uuid
+  joinedAt  DateTime    @default(now()) @db.Timestamptz(3)
+  leftAt    DateTime?   @db.Timestamptz(3)
+  group     CourseGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  student   User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  /// Bu şagird üçün ayrıca aylıq haqq. Boşdursa, qrupun haqqı.
+  fee Int?
+
+  @@id([groupId, studentId])
+  @@index([studentId])
+}
+
+model ScheduleRule {
+  id      String      @id @default(uuid(7)) @db.Uuid
+  groupId String      @db.Uuid
+  /// 1 bazar ertəsi, 7 bazar
+  weekday Int
+  /// Bakı saatı: 19:00
+  start   String
+  end     String
+  place   String
+  link    String
+  group   CourseGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([groupId])
+}
+
+model Lesson {
+  id           String             @id @default(uuid(7)) @db.Uuid
+  groupId      String             @db.Uuid
+  /// Cədvəldəki ilkin vaxt. Dərs köçürüləndə dəyişmir, ona görə cədvəl onu ikinci dəfə yaratmır. Əlavə dərsdə boşdur.
+  slotAt       DateTime?          @db.Timestamptz(3)
+  startsAt     DateTime           @db.Timestamptz(3)
+  endsAt       DateTime           @db.Timestamptz(3)
+  topic        String             @default("")
+  note         String             @default("")
+  place        String
+  link         String
+  cancelled    Boolean            @default(false)
+  /// Müəllim dəyişibsə, cədvəl yenilənəndə toxunulmur
+  edited       Boolean            @default(false)
+  /// Video otaq. Birinci açılış saxlanır: gecikmə ondan hesablanır.
+  roomOpenedAt DateTime?          @db.Timestamptz(3)
+  roomClosedAt DateTime?          @db.Timestamptz(3)
+  roomLocked   Boolean            @default(false)
+  roomWaiting  Boolean            @default(false)
+  studentShare Boolean            @default(false)
+  studentDraw  Boolean            @default(true)
+  boardOpen    Boolean            @default(false)
+  /// 0: hamı ümumi otaqdadır
+  breakouts    Int                @default(0)
+  /// Dərsin içində açılan canlı quiz
+  quizId       String?            @db.Uuid
+  /// QR ilk dəfə nə vaxt göstərilib
+  qrAt         DateTime?          @db.Timestamptz(3)
+  quiz         Quiz?              @relation(fields: [quizId], references: [id], onDelete: SetNull)
+  group        CourseGroup        @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  attendance   Attendance[]
+  materials    Material[]
+  guests       LessonGuest[]
+  presence     LessonPresence[]
+  messages     LessonMessage[]
+  polls        LessonPoll[]
+  board        BoardItem[]
+  recordings   Recording[]
+  changes      AttendanceChange[]
+
+  @@unique([groupId, slotAt])
+  @@index([groupId, startsAt])
+}
+
+model Attendance {
+  lessonId  String           @db.Uuid
+  studentId String           @db.Uuid
+  status    AttendanceStatus
+  updatedAt DateTime         @updatedAt @db.Timestamptz(3)
+  lesson    Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  student   User             @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, studentId])
+  @@index([studentId])
+}
+
+model Announcement {
+  id        String        @id @default(uuid(7)) @db.Uuid
+  groupId   String        @db.Uuid
+  authorId  String        @db.Uuid
+  text      String
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  editedAt  DateTime?     @db.Timestamptz(3)
+  group     CourseGroup   @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  author    User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments  PostComment[]
+
+  @@index([groupId, id])
+  @@index([authorId])
+}
+
+model PostComment {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  postId    String       @db.Uuid
+  authorId  String       @db.Uuid
+  text      String
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+  post      Announcement @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author    User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([postId, id])
+  @@index([authorId])
+}
+
+model Material {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  groupId   String       @db.Uuid
+  lessonId  String?      @db.Uuid
+  title     String
+  text      String
+  url       String
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+  group     CourseGroup  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  lesson    Lesson?      @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  files     CourseFile[]
+
+  @@index([groupId, id])
+  @@index([lessonId])
+}
+
+model Assignment {
+  id          String       @id @default(uuid(7)) @db.Uuid
+  groupId     String       @db.Uuid
+  category    WorkCategory
+  /// false: iş kağızdadır, müəllim yalnız bal yazır
+  online      Boolean
+  title       String
+  text        String
+  dueAt       DateTime     @db.Timestamptz(3)
+  maxPoints   Float
+  latePolicy  LatePolicy
+  /// Hər başlanan gecikmə günü üçün faiz
+  latePenalty Int
+  rubric      Json
+  /// Boşdursa, qaralamadır
+  publishedAt DateTime?    @db.Timestamptz(3)
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  group       CourseGroup  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  submissions Submission[]
+  files       CourseFile[]
+  /// Varsa, iş saytda keçirilən quiz və ya imtahandır
+  quiz        Quiz?
+
+  @@index([groupId, dueAt])
+}
+
+/// Bir şagirdin bir iş üzrə cavabı və qiyməti
+model Submission {
+  id           String       @id @default(uuid(7)) @db.Uuid
+  assignmentId String       @db.Uuid
+  studentId    String       @db.Uuid
+  text         String       @default("")
+  url          String       @default("")
+  submittedAt  DateTime?    @db.Timestamptz(3)
+  /// Gecikmə buna görə hesablanır: müəllim qaytarandan sonrakı təhvil gecikmə sayılmır
+  countedAt    DateTime?    @db.Timestamptz(3)
+  returnedAt   DateTime?    @db.Timestamptz(3)
+  points       Float?
+  /// Gecikmə çıxılandan sonra, 0-100
+  percent      Float?
+  rubricPoints Json         @default("[]")
+  feedback     String       @default("")
+  excused      Boolean      @default(false)
+  /// Yalnız bu şagirdin son tarixi (quizdə əlavə vaxt)
+  dueAt        DateTime?    @db.Timestamptz(3)
+  gradedAt     DateTime?    @db.Timestamptz(3)
+  assignment   Assignment   @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student      User         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  files        CourseFile[]
+
+  @@unique([assignmentId, studentId])
+  @@index([studentId])
+}
+
+/// Şəxsi fayllar: yalnız müvəqqəti imzalı linklə açılır. Heç nəyə bağlanmayan fayl bir gündən sonra silinir.
+model CourseFile {
+  id            String         @id @default(uuid(7)) @db.Uuid
+  ownerId       String         @db.Uuid
+  name          String
+  kind          String
+  size          Int
+  /// Müəllimin fayl üstündəki qeydləri
+  notes         Json           @default("[]")
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  materialId    String?        @db.Uuid
+  assignmentId  String?        @db.Uuid
+  submissionId  String?        @db.Uuid
+  owner         User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  material      Material?      @relation(fields: [materialId], references: [id], onDelete: SetNull)
+  assignment    Assignment?    @relation(fields: [assignmentId], references: [id], onDelete: SetNull)
+  submission    Submission?    @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+  bankQuestions BankQuestion[]
+  quizQuestions QuizQuestion[]
+  answers       Answer[]
+
+  @@index([ownerId])
+  @@index([materialId])
+  @@index([assignmentId])
+  @@index([submissionId])
+  @@index([createdAt])
+}
+
+enum QuizMode {
+  LIVE
+  FREE
+  EXAM
+}
+
+enum ProctorKind {
+  TAB_HIDDEN
+  FULLSCREEN_EXIT
+  COPY
+  SECOND_DEVICE
+}
+
+/// Hər müəllimin öz bankı var. Quizə sual köçürülür, ona görə bankdakı dəyişiklik keçirilmiş quizə toxunmur.
+model BankQuestion {
+  id         String      @id @default(uuid(7)) @db.Uuid
+  ownerId    String      @db.Uuid
+  type       String
+  topic      String
+  difficulty String
+  tags       String[]
+  searchText String
+  /// shared/quiz.ts, quizQuestionSchema (düzgün cavabla birlikdə)
+  content    Json
+  fileId     String?     @db.Uuid
+  createdAt  DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime    @updatedAt @db.Timestamptz(3)
+  owner      User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  file       CourseFile? @relation(fields: [fileId], references: [id], onDelete: Restrict)
+
+  /// Şagird zəif mövzusunu bu sualla məşq edə bilər
+  practice Boolean @default(false)
+
+  @@index([ownerId, topic])
+  @@index([fileId])
+}
+
+model Quiz {
+  id               String         @id @db.Uuid
+  mode             QuizMode
+  opensAt          DateTime?      @db.Timestamptz(3)
+  minutes          Int?
+  attempts         Int
+  shuffleQuestions Boolean
+  shuffleOptions   Boolean
+  proctor          Boolean
+  teams            Int
+  goal             Int
+  seconds          Int?
+  /// [{ name, take, points }]
+  pools            Json
+  /// Hamı bitirəndən sonra şagird düzgün cavabları görür
+  review           Boolean        @default(false)
+  /// Canlı quiz: gözləmə otağı açılıb, hansı sualdayıq, sual açıqdırmı
+  liveAt           DateTime?      @db.Timestamptz(3)
+  liveIndex        Int?
+  liveOpen         Boolean        @default(false)
+  liveEndsAt       DateTime?      @db.Timestamptz(3)
+  endedAt          DateTime?      @db.Timestamptz(3)
+  assignment       Assignment     @relation(fields: [id], references: [id], onDelete: Cascade)
+  lessons          Lesson[]
+  questions        QuizQuestion[]
+  papers           Attempt[]
+  students         QuizStudent[]
+}
+
+/// Birinci cəhddən sonra dəyişmir
+model QuizQuestion {
+  id       String      @id @default(uuid(7)) @db.Uuid
+  quizId   String      @db.Uuid
+  position Int
+  /// Hovuzun nömrəsi. Boşdursa, sual hamıya düşür.
+  pool     Int?
+  points   Float
+  content  Json
+  fileId   String?     @db.Uuid
+  quiz     Quiz        @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  file     CourseFile? @relation(fields: [fileId], references: [id], onDelete: Restrict)
+  answers  Answer[]
+
+  @@index([quizId, position])
+  @@index([fileId])
+}
+
+/// Bir şagirdə verilən əlavə vaxt və cəhdlər
+model QuizStudent {
+  quizId        String    @db.Uuid
+  studentId     String    @db.Uuid
+  extraMinutes  Int       @default(0)
+  extraAttempts Int       @default(0)
+  until         DateTime? @db.Timestamptz(3)
+  quiz          Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  student       User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([quizId, studentId])
+  @@index([studentId])
+}
+
+model Attempt {
+  id          String         @id @default(uuid(7)) @db.Uuid
+  quizId      String         @db.Uuid
+  studentId   String         @db.Uuid
+  number      Int
+  startedAt   DateTime       @default(now()) @db.Timestamptz(3)
+  /// Server hesablayır. Canlı quizdə boşdur.
+  deadlineAt  DateTime?      @db.Timestamptz(3)
+  submittedAt DateTime?      @db.Timestamptz(3)
+  /// Vaxt bitəndə server özü təhvil verib
+  auto        Boolean        @default(false)
+  /// [{ id, order }]: bu şagirdə düşən suallar və variantların sırası
+  layout      Json
+  /// Boşdursa, müəllimin yoxlaması gözlənilir
+  points      Float?
+  team        Int?
+  /// Cəhd hansı cihazda açıqdır
+  sessionId   String         @db.Uuid
+  quiz        Quiz           @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  student     User           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  answers     Answer[]
+  events      ProctorEvent[]
+
+  @@unique([quizId, studentId, number])
+  @@index([studentId])
+  @@index([deadlineAt])
+}
+
+model Answer {
+  attemptId  String       @db.Uuid
+  questionId String       @db.Uuid
+  value      Json?
+  fileId     String?      @db.Uuid
+  points     Float?
+  feedback   String       @default("")
+  savedAt    DateTime     @default(now()) @db.Timestamptz(3)
+  attempt    Attempt      @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question   QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  file       CourseFile?  @relation(fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@id([attemptId, questionId])
+  @@index([questionId])
+  @@index([fileId])
+}
+
+/// Yalnız müəllimə siqnaldır, qiymətə təsir etmir
+model ProctorEvent {
+  id        String      @id @default(uuid(7)) @db.Uuid
+  attemptId String      @db.Uuid
+  kind      ProctorKind
+  at        DateTime    @default(now()) @db.Timestamptz(3)
+  attempt   Attempt     @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId])
+}
+
+/// Davamiyyəti kim, nə vaxt, nədən nəyə dəyişib
+model AttendanceChange {
+  id        Int               @id @default(autoincrement())
+  lessonId  String            @db.Uuid
+  studentId String            @db.Uuid
+  byId      String?           @db.Uuid
+  from      AttendanceStatus?
+  to        AttendanceStatus?
+  at        DateTime          @default(now()) @db.Timestamptz(3)
+  lesson    Lesson            @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  student   User              @relation("changed", fields: [studentId], references: [id], onDelete: Cascade)
+  by        User?             @relation("changer", fields: [byId], references: [id], onDelete: SetNull)
+
+  @@index([lessonId, id])
+}
+
+/// Şagirdin dərsdəki vəziyyəti: gözləmə, kiçik qrup, əl, QR və qayıb səbəbi
+model LessonGuest {
+  lessonId   String    @db.Uuid
+  studentId  String    @db.Uuid
+  /// Otağa girmək istədiyi ilk an: gözləmə otağında keçən vaxt gecikmə sayılmır
+  askedAt    DateTime? @db.Timestamptz(3)
+  admittedAt DateTime? @db.Timestamptz(3)
+  removedAt  DateTime? @db.Timestamptz(3)
+  room       Int       @default(0)
+  handAt     DateTime? @db.Timestamptz(3)
+  scannedAt  DateTime? @db.Timestamptz(3)
+  reason     String?
+  reasonAt   DateTime? @db.Timestamptz(3)
+  /// Boş: cavab gözləyir
+  reasonOk   Boolean?
+  lesson     Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  student    User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, studentId])
+  @@index([studentId])
+}
+
+/// Otaqda olduğu aralıqlar. Hər qoşulma bir sətirdir, iki cihazın üst-üstə düşən vaxtı hesabda birləşir.
+model LessonPresence {
+  /// LiveKit-in verdiyi iştirakçı nömrəsi
+  sid      String    @id
+  lessonId String    @db.Uuid
+  userId   String    @db.Uuid
+  room     Int
+  joinedAt DateTime  @db.Timestamptz(3)
+  /// Dəqiqəlik yoxlamada axırıncı dəfə nə vaxt görünüb
+  seenAt   DateTime  @db.Timestamptz(3)
+  leftAt   DateTime? @db.Timestamptz(3)
+  lesson   Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId, userId])
+}
+
+model LessonMessage {
+  id       Int      @id @default(autoincrement())
+  lessonId String   @db.Uuid
+  authorId String   @db.Uuid
+  room     Int
+  text     String
+  at       DateTime @default(now()) @db.Timestamptz(3)
+  lesson   Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  author   User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId, room, id])
+}
+
+model LessonPoll {
+  id       String       @id @default(uuid(7)) @db.Uuid
+  lessonId String       @db.Uuid
+  question String
+  options  Json
+  closedAt DateTime?    @db.Timestamptz(3)
+  /// Ekrandan götürülüb
+  hiddenAt DateTime?    @db.Timestamptz(3)
+  lesson   Lesson       @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  votes    LessonVote[]
+
+  @@index([lessonId])
+}
+
+model LessonVote {
+  pollId String     @db.Uuid
+  userId String     @db.Uuid
+  option Int
+  poll   LessonPoll @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([pollId, userId])
+  @@index([userId])
+}
+
+/// Lövhənin elementi. Hər otağın öz lövhəsi var.
+model BoardItem {
+  lessonId String @db.Uuid
+  room     Int
+  id       String
+  version  Int
+  nonce    Int
+  revision Int
+  data     Json
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, room, id])
+  @@index([lessonId, room, revision])
+}
+
+model Recording {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  lessonId  String    @db.Uuid
+  startedAt DateTime  @default(now()) @db.Timestamptz(3)
+  /// Boşdursa, yazı gedir
+  endedAt   DateTime? @db.Timestamptz(3)
+  chunks    Int       @default(0)
+  size      BigInt    @default(0)
+  touchedAt DateTime  @default(now()) @db.Timestamptz(3)
+  lesson    Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId])
+}
+
+/// Valideynin video yazıya razılığı
+model RecordingConsent {
+  studentId String   @id @db.Uuid
+  allowed   Boolean
+  /// Kim cavab verib. Hesab silinsə də, cavab qalır.
+  parentId  String?  @db.Uuid
+  at        DateTime @default(now()) @db.Timestamptz(3)
+  student   User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+// ---------- Sertifikatlar ----------
+
+enum CertificateKind {
+  EVENT
+  COURSE
+  DIPLOMA
+}
+
+model Certificate {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  /// Kağızda yazılan yoxlama nömrəsi
+  code         String          @unique
+  kind         CertificateKind
+  name         String
+  /// Tədbirin və ya kursun adı, üç dildə. Verildikdən sonra dəyişmir.
+  title        Json
+  /// { from, to, hours, percent, scale, place }
+  detail       Json
+  locale       String
+  ticketId     String?         @unique @db.Uuid
+  studentId    String?         @db.Uuid
+  groupId      String?         @db.Uuid
+  issuedAt     DateTime        @default(now()) @db.Timestamptz(3)
+  revokedAt    DateTime?       @db.Timestamptz(3)
+  revokeReason String          @default("")
+  ticket       Ticket?         @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  student      User?           @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  group        CourseGroup?    @relation(fields: [groupId], references: [id], onDelete: Restrict)
+
+  @@unique([groupId, studentId])
+  @@index([studentId])
+}
+
+// ---------- Tədbirdə canlı sual və səsvermə ----------
+
+model EventLive {
+  eventId       String  @id @db.Uuid
+  questionsOpen Boolean @default(false)
+  /// Sual moderator təsdiqindən sonra görünür
+  moderated     Boolean @default(true)
+  /// Tədbir bitəndə iştirakçılara sertifikat göndərilir
+  certificates  Boolean @default(false)
+  event         Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+enum QuestionStatus {
+  WAITING
+  SHOWN
+  ON_SCREEN
+  ANSWERED
+  HIDDEN
+}
+
+/// visitor: brauzerin təsadüfi nömrəsinin tədbirə bağlı izi. Kimliyi bilinmir, iki tədbir arasında tutuşdurmaq olmur.
+model EventQuestion {
+  id        String              @id @default(uuid(7)) @db.Uuid
+  eventId   String              @db.Uuid
+  visitor   String
+  /// Boşdursa, anonimdir
+  name      String
+  text      String
+  status    QuestionStatus      @default(WAITING)
+  createdAt DateTime            @default(now()) @db.Timestamptz(3)
+  event     Event               @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  votes     EventQuestionVote[]
+
+  @@index([eventId, status])
+}
+
+model EventQuestionVote {
+  questionId String        @db.Uuid
+  visitor    String
+  question   EventQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([questionId, visitor])
+}
+
+enum PollStatus {
+  DRAFT
+  OPEN
+  CLOSED
+}
+
+model EventPoll {
+  id        String          @id @default(uuid(7)) @db.Uuid
+  eventId   String          @db.Uuid
+  question  String
+  /// ["Bəli", "Xeyr"]
+  options   String[]
+  status    PollStatus      @default(DRAFT)
+  /// Böyük ekranda göstərilir
+  onScreen  Boolean         @default(false)
+  createdAt DateTime        @default(now()) @db.Timestamptz(3)
+  event     Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  votes     EventPollVote[]
+
+  @@index([eventId])
+}
+
+model EventPollVote {
+  pollId  String    @db.Uuid
+  visitor String
+  option  Int
+  poll    EventPoll @relation(fields: [pollId], references: [id], onDelete: Cascade)
+
+  @@id([pollId, visitor])
+}
+
+// ---------- Onlayn görüş və seminar ----------
+
+model Meeting {
+  id        String           @id @default(uuid(7)) @db.Uuid
+  title     String
+  startsAt  DateTime         @db.Timestamptz(3)
+  endsAt    DateTime         @db.Timestamptz(3)
+  /// Tədbirin onlayn zalı. Bu halda biletlə girilir, code işləmir.
+  eventId   String?          @unique @db.Uuid
+  /// Qonaq linki
+  code      String           @unique
+  /// Hamı danışa bilər. Yoxdursa, yalnız aparıcı və çağırılanlar.
+  everyone  Boolean          @default(true)
+  waiting   Boolean          @default(false)
+  openedAt  DateTime?        @db.Timestamptz(3)
+  closedAt  DateTime?        @db.Timestamptz(3)
+  createdAt DateTime         @default(now()) @db.Timestamptz(3)
+  event     Event?           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  hosts     MeetingHost[]
+  guests    MeetingGuest[]
+  messages  MeetingMessage[]
+
+  @@index([startsAt])
+}
+
+model MeetingHost {
+  meetingId String  @db.Uuid
+  userId    String  @db.Uuid
+  meeting   Meeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([meetingId, userId])
+  @@index([userId])
+}
+
+model MeetingGuest {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  meetingId String    @db.Uuid
+  ticketId  String?   @unique @db.Uuid
+  name      String
+  admitted  Boolean
+  speaker   Boolean   @default(false)
+  handAt    DateTime? @db.Timestamptz(3)
+  removedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  meeting   Meeting   @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  ticket    Ticket?   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([meetingId])
+}
+
+model MeetingMessage {
+  id        Int      @id @default(autoincrement())
+  meetingId String   @db.Uuid
+  /// Yazan aparıcının və ya qonağın id-si
+  authorId  String   @db.Uuid
+  name      String
+  host      Boolean
+  text      String
+  at        DateTime @default(now()) @db.Timestamptz(3)
+  meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+
+  @@index([meetingId, id])
+}
+
+// ---------- "Kimi görmək istəyirsən?" ----------
+
+enum WishStatus {
+  WAITING
+  SHOWN
+  HIDDEN
+}
+
+model Wish {
+  id        String     @id @default(uuid(7)) @db.Uuid
+  name      String
+  /// fold(name): "Şəhla" və "sehla" eyni istəkdir
+  key       String     @unique
+  status    WishStatus @default(WAITING)
+  speakerId String?    @db.Uuid
+  createdAt DateTime   @default(now()) @db.Timestamptz(3)
+  speaker   Speaker?   @relation(fields: [speakerId], references: [id], onDelete: SetNull)
+  votes     WishVote[]
+
+  @@index([speakerId])
+}
+
+model WishVote {
+  wishId     String    @db.Uuid
+  visitor    String
+  /// Yalnız xəbər istəyən yazır. Xəbər gedəndən sonra silinir.
+  email      String?
+  locale     String
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  notifiedAt DateTime? @db.Timestamptz(3)
+  wish       Wish      @relation(fields: [wishId], references: [id], onDelete: Cascade)
+
+  @@id([wishId, visitor])
+}
+
+// ---------- Kursun açıq səhifəsi və müraciətlər ----------
+
+model CoursePage {
+  courseId  String     @id @db.Uuid
+  slug      String     @unique
+  visible   Boolean    @default(false)
+  title     Json
+  summary   Json
+  body      Json
+  /// [{ az, ru, en }]
+  program   Json
+  ageFrom   Int?
+  /// Aylıq haqq, qəpik. Boşdursa, saytda yazılmır.
+  price     Int?
+  coverId   String?    @db.Uuid
+  updatedAt DateTime   @updatedAt @db.Timestamptz(3)
+  course    Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  cover     MediaFile? @relation(fields: [coverId], references: [id], onDelete: SetNull)
+
+  @@index([coverId])
+}
+
+enum ApplicationStatus {
+  NEW
+  CONTACTED
+  ACCEPTED
+  REJECTED
+}
+
+model CourseApplication {
+  id        String            @id @default(uuid(7)) @db.Uuid
+  courseId  String            @db.Uuid
+  status    ApplicationStatus @default(NEW)
+  /// Şagirdin adı
+  name      String
+  age       Int?
+  email     String
+  phone     String
+  message   String
+  locale    String
+  createdAt DateTime          @default(now()) @db.Timestamptz(3)
+  course    Course            @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([courseId])
+}
+
+model PracticeAnswer {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  studentId String   @db.Uuid
+  topic     String
+  /// 0-1 arası pay
+  share     Float
+  at        DateTime @default(now()) @db.Timestamptz(3)
+  student   User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId, topic])
+}
+
+// ---------- Bildirişlər ----------
+
+model Notification {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @db.Uuid
+  kind      String
+  /// Eyni xəbər ikinci dəfə yazılmasın
+  key       String
+  title     String
+  text      String
+  href      String
+  readAt    DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+  @@index([userId, readAt])
+}
+
+model Broadcast {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  title     String
+  text      String
+  /// { role } və ya { groupId }
+  audience  Json
+  /// Göndərilən anda auditoriyanın adı
+  label     String
+  people    Int
+  mail      Boolean
+  author    String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+}
+
+// ---------- Kurs haqqı ----------
+
+model Invoice {
+  id          String      @id @default(uuid(7)) @db.Uuid
+  number      String      @unique
+  studentId   String      @db.Uuid
+  groupId     String      @db.Uuid
+  /// "2026-12"
+  period      String
+  amount      Int
+  dueOn       DateTime    @db.Date
+  paidAt      DateTime?   @db.Timestamptz(3)
+  cancelledAt DateTime?   @db.Timestamptz(3)
+  createdAt   DateTime    @default(now()) @db.Timestamptz(3)
+  student     User        @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  group       CourseGroup @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  payments    Payment[]
+
+  @@unique([groupId, studentId, period])
+  @@index([studentId])
+  @@index([paidAt, dueOn])
+}
+
+// ---------- Saytın mətni və səbət ----------
+
+model Page {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  slug      String   @unique
+  title     Json
+  body      Json
+  visible   Boolean  @default(false)
+  inMenu    Boolean  @default(false)
+  position  Int      @default(0)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+/// Silinən qeydin tam surəti. 30 gün saxlanır, bərpa olunanda eyni id ilə qayıdır.
+model TrashItem {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  type      String
+  name      String
+  data      Json
+  author    String
+  deletedAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([deletedAt])
+}

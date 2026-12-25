@@ -1,0 +1,1 @@
+ALTER TABLE "Lesson" ADD COLUMN "boardOpen" BOOLEAN NOT NULL DEFAULT false;

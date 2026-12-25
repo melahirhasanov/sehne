@@ -1,0 +1,9 @@
+[Unit]
+Description=Her gece ehtiyat nusxe
+
+[Timer]
+OnCalendar=*-*-* 03:30 Asia/Baku
+Persistent=true
+
+[Install]
+WantedBy=timers.target

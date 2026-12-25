@@ -1,0 +1,32 @@
+# Təqdimat saytı üçün Render ayarı. Addımlar: deploy/TEQDIMAT.md
+services:
+  - type: web
+    name: sehne
+    runtime: node
+    plan: free
+    region: frankfurt
+    autoDeployTrigger: off
+    buildCommand: npx pnpm install --frozen-lockfile --prod=false && node scripts/render.mjs build
+    startCommand: node scripts/render.mjs
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.1
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_SITE
+        value: 'true'
+      - key: MFA_ENFORCED
+        value: 'false'
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: TICKET_SECRET
+        generateValue: true
+      # Nümunə hesabların şifrəsi: Render-də Environment bölməsində görünür.
+      - key: SEED_PASSWORD
+        generateValue: true
+      # Bu ikisini Render səndən soruşacaq.
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false

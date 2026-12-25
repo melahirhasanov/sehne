@@ -1,0 +1,24 @@
+packages:
+  - apps/*
+  - packages/*
+nodeLinker: hoisted
+allowBuilds:
+  prisma: true
+  '@prisma/engines': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  '@embedded-postgres/windows-x64': true
+  '@parcel/watcher': false
+  '@scarf/scarf': false
+  '@swc/core': false
+minimumReleaseAgeExclude:
+  - '@hookform/resolvers@7.0.27'
+patchedDependencies:
+  '@excalidraw/excalidraw@0.18.1': patches/@excalidraw__excalidraw@0.18.1.patch
+# Excalidraw köhnə, zəifliyi olan paketləri gətirir. Yalnız onun altındakılar yenilənir.
+overrides:
+  '@excalidraw/excalidraw>nanoid': ^3.3.18
+  '@excalidraw/mermaid-to-excalidraw>nanoid': ^5.1.16
+  'mermaid>katex': ^0.18.2
+  'lodash-es': ^4.18.1

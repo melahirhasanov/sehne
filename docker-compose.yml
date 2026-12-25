@@ -1,0 +1,35 @@
+# Lokal inkişaf servisləri. Hamısı yalnız bu kompüterdən görünür.
+name: sehne
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: sehne, POSTGRES_PASSWORD: sehne_local, POSTGRES_DB: sehne }
+    ports: ['127.0.0.1:5433:5432']
+    volumes: ['postgres:/var/lib/postgresql/data']
+    healthcheck: { test: ['CMD-SHELL', 'pg_isready -U sehne'], interval: 3s, retries: 20 }
+  redis:
+    image: redis:8-alpine
+    ports: ['127.0.0.1:6379:6379']
+    healthcheck: { test: ['CMD', 'redis-cli', 'ping'], interval: 3s, retries: 20 }
+  minio:
+    image: minio/minio
+    command: server /data --console-address :9001
+    environment: { MINIO_ROOT_USER: sehne, MINIO_ROOT_PASSWORD: sehne_local }
+    ports: ['127.0.0.1:9000:9000', '127.0.0.1:9001:9001']
+    volumes: ['minio:/data']
+  livekit:
+    image: livekit/livekit-server
+    environment:
+      LIVEKIT_CONFIG: |
+        port: 7880
+        rtc: { tcp_port: 7881, udp_port: 7882, node_ip: 127.0.0.1, use_external_ip: false }
+        keys: { "${LIVEKIT_API_KEY:-sehne}": "${LIVEKIT_API_SECRET:-}" }
+        webhook: { api_key: "${LIVEKIT_API_KEY:-sehne}", urls: ["http://host.docker.internal:4000/api/v1/lessons/webhook"] }
+    extra_hosts: ['host.docker.internal:host-gateway']
+    ports: ['127.0.0.1:7880:7880', '127.0.0.1:7881:7881', '127.0.0.1:7882:7882/udp']
+  mailpit:
+    image: axllent/mailpit
+    ports: ['127.0.0.1:1025:1025', '127.0.0.1:8025:8025']
+volumes:
+  postgres:
+  minio:

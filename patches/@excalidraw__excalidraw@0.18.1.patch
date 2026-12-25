@@ -1,0 +1,1354 @@
+diff --git a/dist/dev/chunk-MFAYKRVR.js b/dist/dev/chunk-MFAYKRVR.js
+index e0333f19fc9ef1ff5f5791d78d431a14ad8f53b6..9b5404e1a49c610c76d46eb1e0c21600d24b2e4c 100644
+--- a/dist/dev/chunk-MFAYKRVR.js
++++ b/dist/dev/chunk-MFAYKRVR.js
+@@ -3,7 +3,7 @@ var en = 100;
+ var kaa = 36;
+ var percentages_default = {
+   "ar-SA": 94,
+-  "az-AZ": 17,
++  "az-AZ": 100,
+   "bg-BG": 71,
+   "bn-BD": 52,
+   "ca-ES": 83,
+diff --git a/dist/dev/locales/az-AZ-NAUU3Z4Y.js b/dist/dev/locales/az-AZ-NAUU3Z4Y.js
+index 564d7ad21fa2f605809e9e37612ada796a3f55e3..40c91535f3cc64337208e37e417ef8b5f1004c1b 100644
+--- a/dist/dev/locales/az-AZ-NAUU3Z4Y.js
++++ b/dist/dev/locales/az-AZ-NAUU3Z4Y.js
+@@ -1,586 +1,386 @@
+ import "../chunk-XDFCUUT6.js";
+-
+-// locales/az-AZ.json
+ var labels = {
+-  paste: "Yap\u0131\u015Fd\u0131r",
+-  pasteAsPlaintext: "D\xFCz m\u0259tn kimi yap\u0131\u015Fd\u0131r\u0131n",
+-  pasteCharts: "Diaqramlar\u0131 yap\u0131\u015Fd\u0131r\u0131n",
+-  selectAll: "Ham\u0131s\u0131n\u0131 se\xE7",
+-  multiSelect: "Se\xE7im\u0259 element \u0259lav\u0259 edin",
+-  moveCanvas: "Kanvas\u0131 k\xF6\xE7\xFCr\xFCn",
+-  cut: "K\u0259s",
+-  copy: "Kopyala",
+-  copyAsPng: "PNG olaraq panoya kopyala",
+-  copyAsSvg: "SVG olaraq panoya kopyala",
+-  copyText: "M\u0259tn olaraq panoya kopyala",
+-  copySource: "",
+-  convertToCode: "",
+-  bringForward: "\xD6n\u0259 da\u015F\u0131",
+-  sendToBack: "Geriy\u0259 g\xF6nd\u0259rin",
+-  bringToFront: "\xD6n\u0259 g\u0259tirin",
+-  sendBackward: "Geriy\u0259 g\xF6nd\u0259rin",
+-  delete: "Sil",
+-  copyStyles: "Still\u0259ri kopyalay\u0131n",
+-  pasteStyles: "Still\u0259ri yap\u0131\u015Fd\u0131r\u0131n",
+-  stroke: "Strok r\u0259ngi",
+-  background: "Arxa fon",
+-  fill: "Doldur",
+-  strokeWidth: "Strok eni",
+-  strokeStyle: "Strok stili",
+-  strokeStyle_solid: "Solid",
+-  strokeStyle_dashed: "K\u0259sik",
+-  strokeStyle_dotted: "N\xF6qt\u0259li",
+-  sloppiness: "S\u0259liq\u0259sizlik",
+-  opacity: "\u015E\u0259ffafl\u0131q",
+-  textAlign: "M\u0259tni uy\u011Funla\u015Fd\u0131r",
+-  edges: "K\u0259narlar",
+-  sharp: "K\u0259skin",
+-  round: "D\u0259yirmi",
+-  arrowheads: "Ox uclar\u0131",
+-  arrowhead_none: "He\xE7 biri",
+-  arrowhead_arrow: "Ox",
+-  arrowhead_bar: "\xC7ubuq",
+-  arrowhead_circle: "",
+-  arrowhead_circle_outline: "",
+-  arrowhead_triangle: "\xDC\xE7bucaq",
+-  arrowhead_triangle_outline: "",
+-  arrowhead_diamond: "",
+-  arrowhead_diamond_outline: "",
+-  fontSize: "\u015Erift \xF6l\xE7\xFCs\xFC",
+-  fontFamily: "\u015Erift qrupu",
+-  addWatermark: '"Made with Excalidraw" \u0259lav\u0259 et',
+-  handDrawn: "\u018Fll\u0259 \xE7\u0259kilmi\u015F",
+-  normal: "Normal",
+-  code: "Kod",
+-  small: "Ki\xE7ik",
+-  medium: "Orta",
+-  large: "B\xF6y\xFCk",
+-  veryLarge: "\xC7ox b\xF6y\xFCk",
+-  solid: "Solid",
+-  hachure: "\u015Etrix",
+-  zigzag: "Ziqzaq",
+-  crossHatch: "\xC7arpaz d\u0259lik",
+-  thin: "\u0130nc\u0259",
+-  bold: "Qal\u0131n",
+-  left: "Sol",
+-  center: "M\u0259rk\u0259z",
+-  right: "Sa\u011F",
+-  extraBold: "Ekstra qal\u0131n",
+-  architect: "Memar",
+-  artist: "R\u0259ssam",
+-  cartoonist: "Karikatura\xE7\u0131",
+-  fileTitle: "Fayl ad\u0131",
+-  colorPicker: "R\u0259ng se\xE7\u0259n",
+-  canvasColors: "Kanvas \xFCz\u0259rind\u0259 istifad\u0259 olunur",
+-  canvasBackground: "Kanvas arxa fonu",
+-  drawingCanvas: "Kanvas \xE7\u0259km\u0259k",
+-  layers: "Qatlar",
+-  actions: "H\u0259r\u0259k\u0259tl\u0259r",
+-  language: "Dil",
+-  liveCollaboration: "Canl\u0131 \u0259m\u0259kda\u015Fl\u0131q...",
+-  duplicateSelection: "Dublikat",
+-  untitled: "Ba\u015Fl\u0131qs\u0131z",
+-  name: "Ad",
+-  yourName: "Ad\u0131n\u0131z",
+-  madeWithExcalidraw: "Excalidraw il\u0259 haz\u0131rlanm\u0131\u015Fd\u0131r",
+-  group: "Qrup \u015F\u0259klind\u0259 se\xE7im",
+-  ungroup: "Qrupsuz se\xE7im",
+-  collaborators: "",
+-  showGrid: "",
+-  addToLibrary: "",
+-  removeFromLibrary: "",
+-  libraryLoadingMessage: "",
+-  libraries: "",
+-  loadingScene: "",
+-  align: "",
+-  alignTop: "",
+-  alignBottom: "",
+-  alignLeft: "",
+-  alignRight: "",
+-  centerVertically: "",
+-  centerHorizontally: "",
+-  distributeHorizontally: "",
+-  distributeVertically: "",
+-  flipHorizontal: "",
+-  flipVertical: "",
+-  viewMode: "",
+-  share: "",
+-  showStroke: "",
+-  showBackground: "",
+-  toggleTheme: "",
+-  personalLib: "",
+-  excalidrawLib: "",
+-  decreaseFontSize: "",
+-  increaseFontSize: "",
+-  unbindText: "",
+-  bindText: "",
+-  createContainerFromText: "",
+-  link: {
+-    edit: "",
+-    editEmbed: "",
+-    create: "",
+-    createEmbed: "",
+-    label: "",
+-    labelEmbed: "",
+-    empty: ""
+-  },
+-  lineEditor: {
+-    edit: "",
+-    exit: ""
+-  },
+-  elementLock: {
+-    lock: "",
+-    unlock: "",
+-    lockAll: "",
+-    unlockAll: ""
+-  },
+-  statusPublished: "",
+-  sidebarLock: "",
+-  selectAllElementsInFrame: "",
+-  removeAllElementsFromFrame: "",
+-  eyeDropper: "",
+-  textToDiagram: "",
+-  prompt: ""
+-};
+-var library = {
+-  noItems: "",
+-  hint_emptyLibrary: "",
+-  hint_emptyPrivateLibrary: ""
++ "paste": "Yapışdır",
++ "pasteAsPlaintext": "Düz mətn kimi yapışdır",
++ "pasteCharts": "Diaqramı yapışdır",
++ "selectAll": "Hamısını seç",
++ "multiSelect": "Seçimə element əlavə edin",
++ "moveCanvas": "Lövhəni sürüşdür",
++ "cut": "Kəs",
++ "copy": "Kopyala",
++ "copyAsPng": "PNG kimi kopyala",
++ "copyAsSvg": "SVG kimi kopyala",
++ "copyText": "Mətn kimi kopyala",
++ "copySource": "Mənbəni kopyala",
++ "bringForward": "Bir qat önə",
++ "sendToBack": "Ən arxaya",
++ "bringToFront": "Ən önə",
++ "sendBackward": "Bir qat arxaya",
++ "delete": "Sil",
++ "copyStyles": "Görünüşü kopyala",
++ "pasteStyles": "Görünüşü tətbiq et",
++ "stroke": "Xətt",
++ "background": "Fon",
++ "fill": "Doldurma",
++ "strokeWidth": "Xəttin qalınlığı",
++ "strokeStyle": "Xəttin növü",
++ "strokeStyle_solid": "Bütöv",
++ "strokeStyle_dashed": "Qırıq",
++ "strokeStyle_dotted": "Nöqtəli",
++ "sloppiness": "Çəkiliş",
++ "opacity": "Şəffaflıq",
++ "textAlign": "Mətnin yeri",
++ "edges": "Kənarlar",
++ "sharp": "İti",
++ "round": "Dəyirmi",
++ "arrowheads": "Oxun ucu",
++ "arrowhead_none": "Uc yoxdur",
++ "arrowhead_arrow": "Ox",
++ "arrowhead_bar": "Xətt",
++ "arrowhead_circle": "Dairə",
++ "arrowhead_circle_outline": "Boş dairə",
++ "arrowhead_triangle": "Üçbucaq",
++ "arrowhead_triangle_outline": "Boş üçbucaq",
++ "arrowhead_diamond": "Romb",
++ "arrowhead_diamond_outline": "Boş romb",
++ "fontSize": "Şrift ölçüsü",
++ "fontFamily": "Şrift",
++ "addWatermark": "\"Made with Excalidraw\" əlavə et",
++ "handDrawn": "Əllə çəkilmiş",
++ "normal": "Adi",
++ "code": "Kod",
++ "small": "Kiçik",
++ "medium": "Orta",
++ "large": "Böyük",
++ "veryLarge": "Çox böyük",
++ "solid": "Bütöv",
++ "hachure": "Ştrix",
++ "zigzag": "Ziqzaq",
++ "crossHatch": "Çarpaz ştrix",
++ "thin": "İncə",
++ "bold": "Qalın",
++ "left": "Sola",
++ "center": "Ortaya",
++ "right": "Sağa",
++ "extraBold": "Çox qalın",
++ "architect": "Səliqəli",
++ "artist": "Əllə",
++ "cartoonist": "Çox sərbəst",
++ "fileTitle": "Fayl adı",
++ "colorPicker": "Rəng seçən",
++ "canvasColors": "Lövhədə olan rənglər",
++ "canvasBackground": "Lövhənin fonu",
++ "drawingCanvas": "Çəkiliş lövhəsi",
++ "layers": "Qatlar",
++ "actions": "Əməllər",
++ "language": "Dil",
++ "liveCollaboration": "Canlı əməkdaşlıq...",
++ "duplicateSelection": "Surətini çıxar",
++ "untitled": "Başlıqsız",
++ "name": "Ad",
++ "yourName": "Adınız",
++ "madeWithExcalidraw": "Excalidraw ilə hazırlanmışdır",
++ "group": "Qrupla",
++ "ungroup": "Qrupu aç",
++ "addToLibrary": "Kitabxanaya əlavə et",
++ "align": "Düzləndir",
++ "alignTop": "Yuxarıya düzləndir",
++ "alignBottom": "Aşağıya düzləndir",
++ "alignLeft": "Sola düzləndir",
++ "alignRight": "Sağa düzləndir",
++ "centerVertically": "Şaquli ortala",
++ "centerHorizontally": "Üfüqi ortala",
++ "distributeHorizontally": "Üfüqi bərabər payla",
++ "distributeVertically": "Şaquli bərabər payla",
++ "flipHorizontal": "Üfüqi çevir",
++ "flipVertical": "Şaquli çevir",
++ "viewMode": "Baxış rejimi",
++ "showStroke": "Xətt rəngini seç",
++ "showBackground": "Fon rəngini seç",
++ "decreaseFontSize": "Şrifti kiçilt",
++ "increaseFontSize": "Şrifti böyüt",
++ "unbindText": "Mətni ayır",
++ "bindText": "Mətni fiqura bağla",
++ "createContainerFromText": "Mətni çərçivəyə al",
++ "link": {
++  "edit": "",
++  "editEmbed": "",
++  "create": "",
++  "createEmbed": "",
++  "label": "",
++  "labelEmbed": "",
++  "empty": ""
++ },
++ "lineEditor": {
++  "edit": "",
++  "exit": ""
++ },
++ "elementLock": {
++  "lock": "",
++  "unlock": "",
++  "lockAll": "",
++  "unlockAll": ""
++ },
++ "selectAllElementsInFrame": "Çərçivədəkiləri seç",
++ "removeAllElementsFromFrame": "Çərçivədən hamısını çıxar",
++ "eyeDropper": "Rəngi lövhədən götür",
++ "changeStroke": "Xəttin rəngini dəyiş",
++ "changeBackground": "Fonun rəngini dəyiş",
++ "arrowhead_crowfoot_many": "Çoxlu",
++ "arrowhead_crowfoot_one": "Tək",
++ "arrowhead_crowfoot_one_or_many": "Bir və ya çox",
++ "more_options": "Digər seçimlər",
++ "arrowtypes": "Oxun növü",
++ "arrowtype_sharp": "Düz ox",
++ "arrowtype_round": "Əyri ox",
++ "arrowtype_elbowed": "Bucaqlı ox",
++ "clearCanvas": "Lövhəni təmizlə",
++ "toggleGrid": "Tor",
++ "showFonts": "Şrift seç",
++ "zoomToFitViewport": "Ekrana sığışdır",
++ "zoomToFitSelection": "Seçilənə yaxınlaş",
++ "zoomToFit": "Hamısını göstər",
++ "autoResize": "Mətnin eni özü dəyişsin",
++ "copyElementLink": "Fiqurun linkini kopyala",
++ "linkToElement": "Fiqura link",
++ "wrapSelectionInFrame": "Çərçivəyə al"
+ };
++var library = {};
+ var buttons = {
+-  clearReset: "",
+-  exportJSON: "",
+-  exportImage: "",
+-  export: "",
+-  copyToClipboard: "",
+-  save: "",
+-  saveAs: "",
+-  load: "",
+-  getShareableLink: "",
+-  close: "",
+-  selectLanguage: "",
+-  scrollBackToContent: "",
+-  zoomIn: "",
+-  zoomOut: "",
+-  resetZoom: "",
+-  menu: "",
+-  done: "",
+-  edit: "",
+-  undo: "",
+-  redo: "",
+-  resetLibrary: "",
+-  createNewRoom: "",
+-  fullScreen: "",
+-  darkMode: "",
+-  lightMode: "",
+-  zenMode: "",
+-  objectsSnapMode: "",
+-  exitZenMode: "",
+-  cancel: "",
+-  clear: "",
+-  remove: "",
+-  embed: "",
+-  publishLibrary: "",
+-  submit: "",
+-  confirm: "",
+-  embeddableInteractionButton: ""
++ "clearReset": "Lövhəni təmizlə",
++ "copyToClipboard": "Kopyala",
++ "close": "Bağla",
++ "scrollBackToContent": "Çəkilənlərə qayıt",
++ "zoomIn": "Yaxınlaş",
++ "zoomOut": "Uzaqlaş",
++ "resetZoom": "Ölçünü sıfırla",
++ "menu": "Menyu",
++ "done": "Hazırdır",
++ "edit": "Düzəlt",
++ "undo": "Geri al",
++ "redo": "Təkrarla",
++ "fullScreen": "Tam ekran",
++ "zenMode": "Sakit rejim",
++ "objectsSnapMode": "Fiqurlara yapış",
++ "exitZenMode": "Sakit rejimdən çıx",
++ "cancel": "Ləğv et",
++ "clear": "Təmizlə",
++ "remove": "Sil",
++ "submit": "Göndər",
++ "confirm": "Təsdiqlə",
++ "copyLink": "Linki kopyala"
+ };
+ var alerts = {
+-  clearReset: "",
+-  couldNotCreateShareableLink: "",
+-  couldNotCreateShareableLinkTooBig: "",
+-  couldNotLoadInvalidFile: "",
+-  importBackendFailed: "",
+-  cannotExportEmptyCanvas: "",
+-  couldNotCopyToClipboard: "",
+-  decryptFailed: "",
+-  uploadedSecurly: "",
+-  loadSceneOverridePrompt: "",
+-  collabStopOverridePrompt: "",
+-  errorAddingToLibrary: "",
+-  errorRemovingFromLibrary: "",
+-  confirmAddLibrary: "",
+-  imageDoesNotContainScene: "",
+-  cannotRestoreFromImage: "",
+-  invalidSceneUrl: "",
+-  resetLibrary: "",
+-  removeItemsFromsLibrary: "",
+-  invalidEncryptionKey: "",
+-  collabOfflineWarning: ""
++ "clearReset": "Lövhə hamı üçün təmizlənsin?"
+ };
+ var errors = {
+-  unsupportedFileType: "",
+-  imageInsertError: "",
+-  fileTooBig: "",
+-  svgImageInsertError: "",
+-  failedToFetchImage: "",
+-  invalidSVGString: "",
+-  cannotResolveCollabServer: "",
+-  importLibraryError: "",
+-  collabSaveFailed: "",
+-  collabSaveFailed_sizeExceeded: "",
+-  imageToolNotSupported: "",
+-  brave_measure_text_error: {
+-    line1: "",
+-    line2: "",
+-    line3: "",
+-    line4: ""
+-  },
+-  libraryElementTypeError: {
+-    embeddable: "",
+-    iframe: "",
+-    image: ""
+-  },
+-  asyncPasteFailedOnRead: "",
+-  asyncPasteFailedOnParse: "",
+-  copyToSystemClipboardFailed: ""
++ "unsupportedFileType": "Bu fayl növü olmur.",
++ "imageInsertError": "Şəkil əlavə olunmadı.",
++ "imageToolNotSupported": "Şəkil əlavə etmək bağlıdır.",
++ "brave_measure_text_error": {
++  "line1": "",
++  "line2": "",
++  "line3": "",
++  "line4": ""
++ },
++ "libraryElementTypeError": {
++  "embeddable": "",
++  "iframe": "",
++  "image": ""
++ },
++ "asyncPasteFailedOnRead": "Yapışdırmaq alınmadı.",
++ "asyncPasteFailedOnParse": "Yapışdırmaq alınmadı.",
++ "copyToSystemClipboardFailed": "Kopyalamaq alınmadı."
+ };
+ var toolBar = {
+-  selection: "",
+-  image: "",
+-  rectangle: "",
+-  diamond: "",
+-  ellipse: "",
+-  arrow: "",
+-  line: "",
+-  freedraw: "",
+-  text: "",
+-  library: "",
+-  lock: "",
+-  penMode: "",
+-  link: "",
+-  eraser: "",
+-  frame: "",
+-  magicframe: "",
+-  embeddable: "",
+-  laser: "",
+-  hand: "",
+-  extraTools: "",
+-  mermaidToExcalidraw: "",
+-  magicSettings: ""
+-};
+-var headings = {
+-  canvasActions: "",
+-  selectedShapeActions: "",
+-  shapes: ""
++ "selection": "Seçim",
++ "rectangle": "Düzbucaqlı",
++ "diamond": "Romb",
++ "ellipse": "Ellips",
++ "arrow": "Ox",
++ "line": "Xətt",
++ "freedraw": "Qələm",
++ "text": "Mətn",
++ "library": "Kitabxana",
++ "lock": "Çəkəndən sonra alət seçili qalsın",
++ "penMode": "Qələm rejimi, barmaq çəkmir",
++ "link": "Fiqura link əlavə et",
++ "eraser": "Pozan",
++ "frame": "Çərçivə",
++ "magicframe": "Eskizdən kod",
++ "embeddable": "Veb səhifə",
++ "laser": "Lazer göstərici",
++ "hand": "Lövhəni sürüşdür",
++ "extraTools": "Digər alətlər",
++ "mermaidToExcalidraw": "Mermaid diaqramı"
+ };
++var headings = {};
+ var hints = {
+-  canvasPanning: "",
+-  linearElement: "",
+-  freeDraw: "",
+-  text: "",
+-  embeddable: "",
+-  text_selected: "",
+-  text_editing: "",
+-  linearElementMulti: "",
+-  lockAngle: "",
+-  resize: "",
+-  resizeImage: "",
+-  rotate: "",
+-  lineEditor_info: "",
+-  lineEditor_pointSelected: "",
+-  lineEditor_nothingSelected: "",
+-  placeImage: "",
+-  publishLibrary: "",
+-  bindTextToElement: "",
+-  deepBoxSelect: "",
+-  eraserRevert: "",
+-  firefox_clipboard_write: "",
+-  disableSnapping: ""
+-};
+-var canvasError = {
+-  cannotShowPreview: "",
+-  canvasTooBig: "",
+-  canvasTooBigTip: ""
+-};
+-var errorSplash = {
+-  headingMain: "",
+-  clearCanvasMessage: "",
+-  clearCanvasCaveat: "",
+-  trackedToSentry: "",
+-  openIssueMessage: "",
+-  sceneContent: ""
+-};
+-var roomDialog = {
+-  desc_intro: "",
+-  desc_privacy: "",
+-  button_startSession: "",
+-  button_stopSession: "",
+-  desc_inProgressIntro: "",
+-  desc_shareLink: "",
+-  desc_exitSession: "",
+-  shareTitle: ""
+-};
+-var errorDialog = {
+-  title: ""
+-};
+-var exportDialog = {
+-  disk_title: "",
+-  disk_details: "",
+-  disk_button: "",
+-  link_title: "",
+-  link_details: "",
+-  link_button: "",
+-  excalidrawplus_description: "",
+-  excalidrawplus_button: "",
+-  excalidrawplus_exportError: ""
+-};
+-var helpDialog = {
+-  blog: "",
+-  click: "",
+-  deepSelect: "",
+-  deepBoxSelect: "",
+-  curvedArrow: "",
+-  curvedLine: "",
+-  documentation: "",
+-  doubleClick: "",
+-  drag: "",
+-  editor: "",
+-  editLineArrowPoints: "",
+-  editText: "",
+-  github: "",
+-  howto: "",
+-  or: "",
+-  preventBinding: "",
+-  tools: "",
+-  shortcuts: "",
+-  textFinish: "",
+-  textNewLine: "",
+-  title: "",
+-  view: "",
+-  zoomToFit: "",
+-  zoomToSelection: "",
+-  toggleElementLock: "",
+-  movePageUpDown: "",
+-  movePageLeftRight: ""
++ "canvasPanning": "Lövhəni sürüşdürmək üçün boşluq düyməsini basıb çək",
++ "linearElement": "Nöqtə qoymaq üçün bas, düz xətt üçün çək",
++ "freeDraw": "Basıb çək, bitirəndə burax",
++ "text": "Seçim alətində iki dəfə basmaqla da mətn yazmaq olur",
++ "text_selected": "Düzəltmək üçün iki dəfə bas və ya ENTER",
++ "text_editing": "Bitirmək üçün Escape və ya CtrlOrCmd+ENTER",
++ "linearElementMulti": "Bitirmək üçün son nöqtəyə bas, Escape və ya Enter",
++ "lockAngle": "SHIFT bucağı saxlayır",
++ "resize": "SHIFT nisbəti saxlayır,\nALT ortadan böyüdür",
++ "rotate": "SHIFT bucağı pillə ilə dəyişir",
++ "lineEditor_info": "Nöqtələri düzəltmək üçün CtrlOrCmd + Enter",
++ "lineEditor_pointSelected": "Delete nöqtəni silir,\nCtrlOrCmd+D surətini çıxarır",
++ "lineEditor_nothingSelected": "Düzəltmək üçün nöqtə seç,\nyeni nöqtə üçün Alt ilə bas",
++ "bindTextToElement": "Mətn yazmaq üçün Enter",
++ "deepBoxSelect": "CtrlOrCmd iç-içə olanı seçir",
++ "eraserRevert": "Alt silinəcəkləri geri qaytarır",
++ "disableSnapping": "CtrlOrCmd yapışmanı söndürür",
++ "arrowTool": "Nöqtə qoymaq üçün bas, düz ox üçün çək. Oxun növü: {{arrowShortcut}}",
++ "createFlowchart": "Sxem qurmaq üçün CtrlOrCmd və ox düyməsi",
++ "dismissSearch": "Axtarışı Escape bağlayır"
+ };
++var canvasError = {};
++var errorSplash = {};
++var roomDialog = {};
++var errorDialog = {};
++var exportDialog = {};
++var helpDialog = {};
+ var clearCanvasDialog = {
+-  title: ""
++ "title": "Lövhəni təmizlə"
+ };
+ var publishDialog = {
+-  title: "",
+-  itemName: "",
+-  authorName: "",
+-  githubUsername: "",
+-  twitterUsername: "",
+-  libraryName: "",
+-  libraryDesc: "",
+-  website: "",
+-  placeholder: {
+-    authorName: "",
+-    libraryName: "",
+-    libraryDesc: "",
+-    githubHandle: "",
+-    twitterHandle: "",
+-    website: ""
+-  },
+-  errors: {
+-    required: "",
+-    website: ""
+-  },
+-  noteDescription: "",
+-  noteGuidelines: "",
+-  noteLicense: "",
+-  noteItems: "",
+-  atleastOneLibItem: "",
+-  republishWarning: ""
+-};
+-var publishSuccessDialog = {
+-  title: "",
+-  content: ""
+-};
+-var confirmDialog = {
+-  resetLibrary: "",
+-  removeItemsFromLib: ""
++ "placeholder": {
++  "authorName": "",
++  "libraryName": "",
++  "libraryDesc": "",
++  "githubHandle": "",
++  "twitterHandle": "",
++  "website": ""
++ },
++ "errors": {
++  "required": "",
++  "website": ""
++ }
+ };
++var publishSuccessDialog = {};
++var confirmDialog = {};
+ var imageExportDialog = {
+-  header: "",
+-  label: {
+-    withBackground: "",
+-    onlySelected: "",
+-    darkMode: "",
+-    embedScene: "",
+-    scale: "",
+-    padding: ""
+-  },
+-  tooltip: {
+-    embedScene: ""
+-  },
+-  title: {
+-    exportToPng: "",
+-    exportToSvg: "",
+-    copyPngToClipboard: ""
+-  },
+-  button: {
+-    exportToPng: "",
+-    exportToSvg: "",
+-    copyPngToClipboard: ""
+-  }
+-};
+-var encrypted = {
+-  tooltip: "",
+-  link: ""
++ "label": {
++  "withBackground": "",
++  "onlySelected": "",
++  "darkMode": "",
++  "embedScene": "",
++  "scale": "",
++  "padding": ""
++ },
++ "tooltip": {
++  "embedScene": ""
++ },
++ "title": {
++  "exportToPng": "",
++  "exportToSvg": "",
++  "copyPngToClipboard": ""
++ },
++ "button": {
++  "exportToPng": "",
++  "exportToSvg": "",
++  "copyPngToClipboard": ""
++ }
+ };
++var encrypted = {};
+ var stats = {
+-  angle: "",
+-  element: "",
+-  elements: "",
+-  height: "",
+-  scene: "",
+-  selected: "",
+-  storage: "",
+-  title: "",
+-  total: "",
+-  version: "",
+-  versionCopy: "",
+-  versionNotAvailable: "",
+-  width: ""
++ "angle": "Bucaq",
++ "height": "Hündürlük",
++ "selected": "Seçilib",
++ "title": "Xassələr",
++ "total": "Cəmi",
++ "width": "En",
++ "shapes": "Fiqurlar",
++ "generalStats": "Ümumi",
++ "elementProperties": "Fiqurun xassələri"
+ };
+ var toast = {
+-  addedToLibrary: "",
+-  copyStyles: "",
+-  copyToClipboard: "",
+-  copyToClipboardAsPng: "",
+-  fileSaved: "",
+-  fileSavedToFilename: "",
+-  canvas: "",
+-  selection: "",
+-  pasteAsSingleElement: "",
+-  unableToEmbed: "",
+-  unrecognizedLinkFormat: ""
++ "copyStyles": "Görünüş kopyalandı.",
++ "copyToClipboard": "Kopyalandı.",
++ "canvas": "lövhə",
++ "selection": "seçilən",
++ "unableToEmbed": "Bu ünvanı əlavə etmək olmur.",
++ "elementLinkCopied": "Link kopyalandı"
+ };
+ var colors = {
+-  transparent: "",
+-  black: "",
+-  white: "",
+-  red: "",
+-  pink: "",
+-  grape: "",
+-  violet: "",
+-  gray: "",
+-  blue: "",
+-  cyan: "",
+-  teal: "",
+-  green: "",
+-  yellow: "",
+-  orange: "",
+-  bronze: ""
++ "transparent": "Şəffaf",
++ "black": "Qara",
++ "white": "Ağ",
++ "red": "Qırmızı",
++ "pink": "Çəhrayı",
++ "grape": "Üzüm rəngi",
++ "violet": "Bənövşəyi",
++ "gray": "Boz",
++ "blue": "Göy",
++ "cyan": "Mavi",
++ "teal": "Firuzəyi",
++ "green": "Yaşıl",
++ "yellow": "Sarı",
++ "orange": "Narıncı",
++ "bronze": "Bürünc"
+ };
+ var welcomeScreen = {
+-  app: {
+-    center_heading: "",
+-    center_heading_plus: "",
+-    menuHint: ""
+-  },
+-  defaults: {
+-    menuHint: "",
+-    center_heading: "",
+-    toolbarHint: "",
+-    helpHint: ""
+-  }
++ "app": {
++  "center_heading": "",
++  "center_heading_plus": "",
++  "menuHint": ""
++ },
++ "defaults": {
++  "menuHint": "",
++  "center_heading": "",
++  "toolbarHint": "",
++  "helpHint": ""
++ }
+ };
+ var colorPicker = {
+-  mostUsedCustomColors: "",
+-  colors: "",
+-  shades: "",
+-  hexCode: "",
+-  noShades: ""
++ "mostUsedCustomColors": "Çox işlənən rənglər",
++ "colors": "Rənglər",
++ "shades": "Tonlar",
++ "hexCode": "Rəng kodu",
++ "noShades": "Bu rəngin tonları yoxdur"
+ };
+ var overwriteConfirm = {
+-  action: {
+-    exportToImage: {
+-      title: "",
+-      button: "",
+-      description: ""
+-    },
+-    saveToDisk: {
+-      title: "",
+-      button: "",
+-      description: ""
+-    },
+-    excalidrawPlus: {
+-      title: "",
+-      button: "",
+-      description: ""
+-    }
++ "action": {
++  "exportToImage": {
++   "title": "",
++   "button": "",
++   "description": ""
++  },
++  "saveToDisk": {
++   "title": "",
++   "button": "",
++   "description": ""
+   },
+-  modal: {
+-    loadFromFile: {
+-      title: "",
+-      button: "",
+-      description: ""
+-    },
+-    shareableLink: {
+-      title: "",
+-      button: "",
+-      description: ""
+-    }
++  "excalidrawPlus": {
++   "title": "",
++   "button": "",
++   "description": ""
+   }
++ },
++ "modal": {
++  "loadFromFile": {
++   "title": "",
++   "button": "",
++   "description": ""
++  },
++  "shareableLink": {
++   "title": "",
++   "button": "",
++   "description": ""
++  }
++ }
+ };
+-var mermaid = {
+-  title: "",
+-  button: "",
+-  description: "",
+-  syntax: "",
+-  preview: ""
+-};
+-var az_AZ_default = {
+-  labels,
+-  library,
+-  buttons,
+-  alerts,
+-  errors,
+-  toolBar,
+-  headings,
+-  hints,
+-  canvasError,
+-  errorSplash,
+-  roomDialog,
+-  errorDialog,
+-  exportDialog,
+-  helpDialog,
+-  clearCanvasDialog,
+-  publishDialog,
+-  publishSuccessDialog,
+-  confirmDialog,
+-  imageExportDialog,
+-  encrypted,
+-  stats,
+-  toast,
+-  colors,
+-  welcomeScreen,
+-  colorPicker,
+-  overwriteConfirm,
+-  mermaid
++var mermaid = {};
++var quickSearch = {
++ "placeholder": "Axtar"
+ };
+-export {
+-  alerts,
+-  buttons,
+-  canvasError,
+-  clearCanvasDialog,
+-  colorPicker,
+-  colors,
+-  confirmDialog,
+-  az_AZ_default as default,
+-  encrypted,
+-  errorDialog,
+-  errorSplash,
+-  errors,
+-  exportDialog,
+-  headings,
+-  helpDialog,
+-  hints,
+-  imageExportDialog,
+-  labels,
+-  library,
+-  mermaid,
+-  overwriteConfirm,
+-  publishDialog,
+-  publishSuccessDialog,
+-  roomDialog,
+-  stats,
+-  toast,
+-  toolBar,
+-  welcomeScreen
++var fontList = {
++ "sceneFonts": "Bu lövhədə",
++ "availableFonts": "Şriftlər",
++ "empty": "Şrift tapılmadı"
+ };
+-//# sourceMappingURL=az-AZ-NAUU3Z4Y.js.map
++var az = { labels, library, buttons, alerts, errors, toolBar, headings, hints, canvasError, errorSplash, roomDialog, errorDialog, exportDialog, helpDialog, clearCanvasDialog, publishDialog, publishSuccessDialog, confirmDialog, imageExportDialog, encrypted, stats, toast, colors, welcomeScreen, colorPicker, overwriteConfirm, mermaid, quickSearch, fontList };
++export { labels, library, buttons, alerts, errors, toolBar, headings, hints, canvasError, errorSplash, roomDialog, errorDialog, exportDialog, helpDialog, clearCanvasDialog, publishDialog, publishSuccessDialog, confirmDialog, imageExportDialog, encrypted, stats, toast, colors, welcomeScreen, colorPicker, overwriteConfirm, mermaid, quickSearch, fontList, az as default };
+diff --git a/dist/prod/chunk-Z3N5DIM6.js b/dist/prod/chunk-Z3N5DIM6.js
+index 2d639469d3fe88c26a8121e9307cca5b6688ca3f..7e06d3b127fa899af4b8a97760dd3d148e035b9c 100644
+--- a/dist/prod/chunk-Z3N5DIM6.js
++++ b/dist/prod/chunk-Z3N5DIM6.js
+@@ -1 +1 @@
+-var R=100,k=36,N={"ar-SA":94,"az-AZ":17,"bg-BG":71,"bn-BD":52,"ca-ES":83,"cs-CZ":86,"da-DK":61,"de-DE":100,"el-GR":80,en:R,"es-ES":96,"eu-ES":97,"fa-IR":84,"fi-FI":76,"fr-FR":99,"gl-ES":86,"he-IL":77,"hi-IN":76,"hu-HU":76,"id-ID":91,"it-IT":98,"ja-JP":90,kaa:k,"kab-KAB":76,"kk-KZ":18,"km-KH":83,"ko-KR":100,"ku-TR":87,"lt-LT":48,"lv-LV":77,"mr-IN":98,"my-MM":35,"nb-NO":93,"nl-NL":75,"nn-NO":67,"oc-FR":92,"pa-IN":78,"pl-PL":99,"pt-BR":91,"pt-PT":83,"ro-RO":99,"ru-RU":92,"si-LK":7,"sk-SK":100,"sl-SI":100,"sv-SE":100,"ta-IN":81,"th-TH":44,"tr-TR":87,"uk-UA":93,"vi-VN":49,"zh-CN":100,"zh-HK":22,"zh-TW":100};export{R as a,k as b,N as c};
++var R=100,k=36,N={"ar-SA":94,"az-AZ":100,"bg-BG":71,"bn-BD":52,"ca-ES":83,"cs-CZ":86,"da-DK":61,"de-DE":100,"el-GR":80,en:R,"es-ES":96,"eu-ES":97,"fa-IR":84,"fi-FI":76,"fr-FR":99,"gl-ES":86,"he-IL":77,"hi-IN":76,"hu-HU":76,"id-ID":91,"it-IT":98,"ja-JP":90,kaa:k,"kab-KAB":76,"kk-KZ":18,"km-KH":83,"ko-KR":100,"ku-TR":87,"lt-LT":48,"lv-LV":77,"mr-IN":98,"my-MM":35,"nb-NO":93,"nl-NL":75,"nn-NO":67,"oc-FR":92,"pa-IN":78,"pl-PL":99,"pt-BR":91,"pt-PT":83,"ro-RO":99,"ru-RU":92,"si-LK":7,"sk-SK":100,"sl-SI":100,"sv-SE":100,"ta-IN":81,"th-TH":44,"tr-TR":87,"uk-UA":93,"vi-VN":49,"zh-CN":100,"zh-HK":22,"zh-TW":100};export{R as a,k as b,N as c};
+diff --git a/dist/prod/locales/az-AZ-76LH7QW2.js b/dist/prod/locales/az-AZ-76LH7QW2.js
+index 37dad84935a0ae7037eb6f5238387705893e21fa..6ceee77353c2cb847b94f78a3168e5d32a8051bd 100644
+--- a/dist/prod/locales/az-AZ-76LH7QW2.js
++++ b/dist/prod/locales/az-AZ-76LH7QW2.js
+@@ -1 +1,386 @@
+-import"../chunk-SRAX5OIU.js";var r={paste:"Yap\u0131\u015Fd\u0131r",pasteAsPlaintext:"D\xFCz m\u0259tn kimi yap\u0131\u015Fd\u0131r\u0131n",pasteCharts:"Diaqramlar\u0131 yap\u0131\u015Fd\u0131r\u0131n",selectAll:"Ham\u0131s\u0131n\u0131 se\xE7",multiSelect:"Se\xE7im\u0259 element \u0259lav\u0259 edin",moveCanvas:"Kanvas\u0131 k\xF6\xE7\xFCr\xFCn",cut:"K\u0259s",copy:"Kopyala",copyAsPng:"PNG olaraq panoya kopyala",copyAsSvg:"SVG olaraq panoya kopyala",copyText:"M\u0259tn olaraq panoya kopyala",copySource:"",convertToCode:"",bringForward:"\xD6n\u0259 da\u015F\u0131",sendToBack:"Geriy\u0259 g\xF6nd\u0259rin",bringToFront:"\xD6n\u0259 g\u0259tirin",sendBackward:"Geriy\u0259 g\xF6nd\u0259rin",delete:"Sil",copyStyles:"Still\u0259ri kopyalay\u0131n",pasteStyles:"Still\u0259ri yap\u0131\u015Fd\u0131r\u0131n",stroke:"Strok r\u0259ngi",background:"Arxa fon",fill:"Doldur",strokeWidth:"Strok eni",strokeStyle:"Strok stili",strokeStyle_solid:"Solid",strokeStyle_dashed:"K\u0259sik",strokeStyle_dotted:"N\xF6qt\u0259li",sloppiness:"S\u0259liq\u0259sizlik",opacity:"\u015E\u0259ffafl\u0131q",textAlign:"M\u0259tni uy\u011Funla\u015Fd\u0131r",edges:"K\u0259narlar",sharp:"K\u0259skin",round:"D\u0259yirmi",arrowheads:"Ox uclar\u0131",arrowhead_none:"He\xE7 biri",arrowhead_arrow:"Ox",arrowhead_bar:"\xC7ubuq",arrowhead_circle:"",arrowhead_circle_outline:"",arrowhead_triangle:"\xDC\xE7bucaq",arrowhead_triangle_outline:"",arrowhead_diamond:"",arrowhead_diamond_outline:"",fontSize:"\u015Erift \xF6l\xE7\xFCs\xFC",fontFamily:"\u015Erift qrupu",addWatermark:'"Made with Excalidraw" \u0259lav\u0259 et',handDrawn:"\u018Fll\u0259 \xE7\u0259kilmi\u015F",normal:"Normal",code:"Kod",small:"Ki\xE7ik",medium:"Orta",large:"B\xF6y\xFCk",veryLarge:"\xC7ox b\xF6y\xFCk",solid:"Solid",hachure:"\u015Etrix",zigzag:"Ziqzaq",crossHatch:"\xC7arpaz d\u0259lik",thin:"\u0130nc\u0259",bold:"Qal\u0131n",left:"Sol",center:"M\u0259rk\u0259z",right:"Sa\u011F",extraBold:"Ekstra qal\u0131n",architect:"Memar",artist:"R\u0259ssam",cartoonist:"Karikatura\xE7\u0131",fileTitle:"Fayl ad\u0131",colorPicker:"R\u0259ng se\xE7\u0259n",canvasColors:"Kanvas \xFCz\u0259rind\u0259 istifad\u0259 olunur",canvasBackground:"Kanvas arxa fonu",drawingCanvas:"Kanvas \xE7\u0259km\u0259k",layers:"Qatlar",actions:"H\u0259r\u0259k\u0259tl\u0259r",language:"Dil",liveCollaboration:"Canl\u0131 \u0259m\u0259kda\u015Fl\u0131q...",duplicateSelection:"Dublikat",untitled:"Ba\u015Fl\u0131qs\u0131z",name:"Ad",yourName:"Ad\u0131n\u0131z",madeWithExcalidraw:"Excalidraw il\u0259 haz\u0131rlanm\u0131\u015Fd\u0131r",group:"Qrup \u015F\u0259klind\u0259 se\xE7im",ungroup:"Qrupsuz se\xE7im",collaborators:"",showGrid:"",addToLibrary:"",removeFromLibrary:"",libraryLoadingMessage:"",libraries:"",loadingScene:"",align:"",alignTop:"",alignBottom:"",alignLeft:"",alignRight:"",centerVertically:"",centerHorizontally:"",distributeHorizontally:"",distributeVertically:"",flipHorizontal:"",flipVertical:"",viewMode:"",share:"",showStroke:"",showBackground:"",toggleTheme:"",personalLib:"",excalidrawLib:"",decreaseFontSize:"",increaseFontSize:"",unbindText:"",bindText:"",createContainerFromText:"",link:{edit:"",editEmbed:"",create:"",createEmbed:"",label:"",labelEmbed:"",empty:""},lineEditor:{edit:"",exit:""},elementLock:{lock:"",unlock:"",lockAll:"",unlockAll:""},statusPublished:"",sidebarLock:"",selectAllElementsInFrame:"",removeAllElementsFromFrame:"",eyeDropper:"",textToDiagram:"",prompt:""},o={noItems:"",hint_emptyLibrary:"",hint_emptyPrivateLibrary:""},t={clearReset:"",exportJSON:"",exportImage:"",export:"",copyToClipboard:"",save:"",saveAs:"",load:"",getShareableLink:"",close:"",selectLanguage:"",scrollBackToContent:"",zoomIn:"",zoomOut:"",resetZoom:"",menu:"",done:"",edit:"",undo:"",redo:"",resetLibrary:"",createNewRoom:"",fullScreen:"",darkMode:"",lightMode:"",zenMode:"",objectsSnapMode:"",exitZenMode:"",cancel:"",clear:"",remove:"",embed:"",publishLibrary:"",submit:"",confirm:"",embeddableInteractionButton:""},i={clearReset:"",couldNotCreateShareableLink:"",couldNotCreateShareableLinkTooBig:"",couldNotLoadInvalidFile:"",importBackendFailed:"",cannotExportEmptyCanvas:"",couldNotCopyToClipboard:"",decryptFailed:"",uploadedSecurly:"",loadSceneOverridePrompt:"",collabStopOverridePrompt:"",errorAddingToLibrary:"",errorRemovingFromLibrary:"",confirmAddLibrary:"",imageDoesNotContainScene:"",cannotRestoreFromImage:"",invalidSceneUrl:"",resetLibrary:"",removeItemsFromsLibrary:"",invalidEncryptionKey:"",collabOfflineWarning:""},l={unsupportedFileType:"",imageInsertError:"",fileTooBig:"",svgImageInsertError:"",failedToFetchImage:"",invalidSVGString:"",cannotResolveCollabServer:"",importLibraryError:"",collabSaveFailed:"",collabSaveFailed_sizeExceeded:"",imageToolNotSupported:"",brave_measure_text_error:{line1:"",line2:"",line3:"",line4:""},libraryElementTypeError:{embeddable:"",iframe:"",image:""},asyncPasteFailedOnRead:"",asyncPasteFailedOnParse:"",copyToSystemClipboardFailed:""},n={selection:"",image:"",rectangle:"",diamond:"",ellipse:"",arrow:"",line:"",freedraw:"",text:"",library:"",lock:"",penMode:"",link:"",eraser:"",frame:"",magicframe:"",embeddable:"",laser:"",hand:"",extraTools:"",mermaidToExcalidraw:"",magicSettings:""},s={canvasActions:"",selectedShapeActions:"",shapes:""},d={canvasPanning:"",linearElement:"",freeDraw:"",text:"",embeddable:"",text_selected:"",text_editing:"",linearElementMulti:"",lockAngle:"",resize:"",resizeImage:"",rotate:"",lineEditor_info:"",lineEditor_pointSelected:"",lineEditor_nothingSelected:"",placeImage:"",publishLibrary:"",bindTextToElement:"",deepBoxSelect:"",eraserRevert:"",firefox_clipboard_write:"",disableSnapping:""},c={cannotShowPreview:"",canvasTooBig:"",canvasTooBigTip:""},m={headingMain:"",clearCanvasMessage:"",clearCanvasCaveat:"",trackedToSentry:"",openIssueMessage:"",sceneContent:""},p={desc_intro:"",desc_privacy:"",button_startSession:"",button_stopSession:"",desc_inProgressIntro:"",desc_shareLink:"",desc_exitSession:"",shareTitle:""},g={title:""},b={disk_title:"",disk_details:"",disk_button:"",link_title:"",link_details:"",link_button:"",excalidrawplus_description:"",excalidrawplus_button:"",excalidrawplus_exportError:""},u={blog:"",click:"",deepSelect:"",deepBoxSelect:"",curvedArrow:"",curvedLine:"",documentation:"",doubleClick:"",drag:"",editor:"",editLineArrowPoints:"",editText:"",github:"",howto:"",or:"",preventBinding:"",tools:"",shortcuts:"",textFinish:"",textNewLine:"",title:"",view:"",zoomToFit:"",zoomToSelection:"",toggleElementLock:"",movePageUpDown:"",movePageLeftRight:""},y={title:""},h={title:"",itemName:"",authorName:"",githubUsername:"",twitterUsername:"",libraryName:"",libraryDesc:"",website:"",placeholder:{authorName:"",libraryName:"",libraryDesc:"",githubHandle:"",twitterHandle:"",website:""},errors:{required:"",website:""},noteDescription:"",noteGuidelines:"",noteLicense:"",noteItems:"",atleastOneLibItem:"",republishWarning:""},k={title:"",content:""},S={resetLibrary:"",removeItemsFromLib:""},v={header:"",label:{withBackground:"",onlySelected:"",darkMode:"",embedScene:"",scale:"",padding:""},tooltip:{embedScene:""},title:{exportToPng:"",exportToSvg:"",copyPngToClipboard:""},button:{exportToPng:"",exportToSvg:"",copyPngToClipboard:""}},w={tooltip:"",link:""},x={angle:"",element:"",elements:"",height:"",scene:"",selected:"",storage:"",title:"",total:"",version:"",versionCopy:"",versionNotAvailable:"",width:""},T={addedToLibrary:"",copyStyles:"",copyToClipboard:"",copyToClipboardAsPng:"",fileSaved:"",fileSavedToFilename:"",canvas:"",selection:"",pasteAsSingleElement:"",unableToEmbed:"",unrecognizedLinkFormat:""},_={transparent:"",black:"",white:"",red:"",pink:"",grape:"",violet:"",gray:"",blue:"",cyan:"",teal:"",green:"",yellow:"",orange:"",bronze:""},L={app:{center_heading:"",center_heading_plus:"",menuHint:""},defaults:{menuHint:"",center_heading:"",toolbarHint:"",helpHint:""}},f={mostUsedCustomColors:"",colors:"",shades:"",hexCode:"",noShades:""},C={action:{exportToImage:{title:"",button:"",description:""},saveToDisk:{title:"",button:"",description:""},excalidrawPlus:{title:"",button:"",description:""}},modal:{loadFromFile:{title:"",button:"",description:""},shareableLink:{title:"",button:"",description:""}}},E={title:"",button:"",description:"",syntax:"",preview:""},F={labels:r,library:o,buttons:t,alerts:i,errors:l,toolBar:n,headings:s,hints:d,canvasError:c,errorSplash:m,roomDialog:p,errorDialog:g,exportDialog:b,helpDialog:u,clearCanvasDialog:y,publishDialog:h,publishSuccessDialog:k,confirmDialog:S,imageExportDialog:v,encrypted:w,stats:x,toast:T,colors:_,welcomeScreen:L,colorPicker:f,overwriteConfirm:C,mermaid:E};export{i as alerts,t as buttons,c as canvasError,y as clearCanvasDialog,f as colorPicker,_ as colors,S as confirmDialog,F as default,w as encrypted,g as errorDialog,m as errorSplash,l as errors,b as exportDialog,s as headings,u as helpDialog,d as hints,v as imageExportDialog,r as labels,o as library,E as mermaid,C as overwriteConfirm,h as publishDialog,k as publishSuccessDialog,p as roomDialog,x as stats,T as toast,n as toolBar,L as welcomeScreen};
++import"../chunk-SRAX5OIU.js";
++var labels = {
++ "paste": "Yapışdır",
++ "pasteAsPlaintext": "Düz mətn kimi yapışdır",
++ "pasteCharts": "Diaqramı yapışdır",
++ "selectAll": "Hamısını seç",
++ "multiSelect": "Seçimə element əlavə edin",
++ "moveCanvas": "Lövhəni sürüşdür",
++ "cut": "Kəs",
++ "copy": "Kopyala",
++ "copyAsPng": "PNG kimi kopyala",
++ "copyAsSvg": "SVG kimi kopyala",
++ "copyText": "Mətn kimi kopyala",
++ "copySource": "Mənbəni kopyala",
++ "bringForward": "Bir qat önə",
++ "sendToBack": "Ən arxaya",
++ "bringToFront": "Ən önə",
++ "sendBackward": "Bir qat arxaya",
++ "delete": "Sil",
++ "copyStyles": "Görünüşü kopyala",
++ "pasteStyles": "Görünüşü tətbiq et",
++ "stroke": "Xətt",
++ "background": "Fon",
++ "fill": "Doldurma",
++ "strokeWidth": "Xəttin qalınlığı",
++ "strokeStyle": "Xəttin növü",
++ "strokeStyle_solid": "Bütöv",
++ "strokeStyle_dashed": "Qırıq",
++ "strokeStyle_dotted": "Nöqtəli",
++ "sloppiness": "Çəkiliş",
++ "opacity": "Şəffaflıq",
++ "textAlign": "Mətnin yeri",
++ "edges": "Kənarlar",
++ "sharp": "İti",
++ "round": "Dəyirmi",
++ "arrowheads": "Oxun ucu",
++ "arrowhead_none": "Uc yoxdur",
++ "arrowhead_arrow": "Ox",
++ "arrowhead_bar": "Xətt",
++ "arrowhead_circle": "Dairə",
++ "arrowhead_circle_outline": "Boş dairə",
++ "arrowhead_triangle": "Üçbucaq",
++ "arrowhead_triangle_outline": "Boş üçbucaq",
++ "arrowhead_diamond": "Romb",
++ "arrowhead_diamond_outline": "Boş romb",
++ "fontSize": "Şrift ölçüsü",
++ "fontFamily": "Şrift",
++ "addWatermark": "\"Made with Excalidraw\" əlavə et",
++ "handDrawn": "Əllə çəkilmiş",
++ "normal": "Adi",
++ "code": "Kod",
++ "small": "Kiçik",
++ "medium": "Orta",
++ "large": "Böyük",
++ "veryLarge": "Çox böyük",
++ "solid": "Bütöv",
++ "hachure": "Ştrix",
++ "zigzag": "Ziqzaq",
++ "crossHatch": "Çarpaz ştrix",
++ "thin": "İncə",
++ "bold": "Qalın",
++ "left": "Sola",
++ "center": "Ortaya",
++ "right": "Sağa",
++ "extraBold": "Çox qalın",
++ "architect": "Səliqəli",
++ "artist": "Əllə",
++ "cartoonist": "Çox sərbəst",
++ "fileTitle": "Fayl adı",
++ "colorPicker": "Rəng seçən",
++ "canvasColors": "Lövhədə olan rənglər",
++ "canvasBackground": "Lövhənin fonu",
++ "drawingCanvas": "Çəkiliş lövhəsi",
++ "layers": "Qatlar",
++ "actions": "Əməllər",
++ "language": "Dil",
++ "liveCollaboration": "Canlı əməkdaşlıq...",
++ "duplicateSelection": "Surətini çıxar",
++ "untitled": "Başlıqsız",
++ "name": "Ad",
++ "yourName": "Adınız",
++ "madeWithExcalidraw": "Excalidraw ilə hazırlanmışdır",
++ "group": "Qrupla",
++ "ungroup": "Qrupu aç",
++ "addToLibrary": "Kitabxanaya əlavə et",
++ "align": "Düzləndir",
++ "alignTop": "Yuxarıya düzləndir",
++ "alignBottom": "Aşağıya düzləndir",
++ "alignLeft": "Sola düzləndir",
++ "alignRight": "Sağa düzləndir",
++ "centerVertically": "Şaquli ortala",
++ "centerHorizontally": "Üfüqi ortala",
++ "distributeHorizontally": "Üfüqi bərabər payla",
++ "distributeVertically": "Şaquli bərabər payla",
++ "flipHorizontal": "Üfüqi çevir",
++ "flipVertical": "Şaquli çevir",
++ "viewMode": "Baxış rejimi",
++ "showStroke": "Xətt rəngini seç",
++ "showBackground": "Fon rəngini seç",
++ "decreaseFontSize": "Şrifti kiçilt",
++ "increaseFontSize": "Şrifti böyüt",
++ "unbindText": "Mətni ayır",
++ "bindText": "Mətni fiqura bağla",
++ "createContainerFromText": "Mətni çərçivəyə al",
++ "link": {
++  "edit": "",
++  "editEmbed": "",
++  "create": "",
++  "createEmbed": "",
++  "label": "",
++  "labelEmbed": "",
++  "empty": ""
++ },
++ "lineEditor": {
++  "edit": "",
++  "exit": ""
++ },
++ "elementLock": {
++  "lock": "",
++  "unlock": "",
++  "lockAll": "",
++  "unlockAll": ""
++ },
++ "selectAllElementsInFrame": "Çərçivədəkiləri seç",
++ "removeAllElementsFromFrame": "Çərçivədən hamısını çıxar",
++ "eyeDropper": "Rəngi lövhədən götür",
++ "changeStroke": "Xəttin rəngini dəyiş",
++ "changeBackground": "Fonun rəngini dəyiş",
++ "arrowhead_crowfoot_many": "Çoxlu",
++ "arrowhead_crowfoot_one": "Tək",
++ "arrowhead_crowfoot_one_or_many": "Bir və ya çox",
++ "more_options": "Digər seçimlər",
++ "arrowtypes": "Oxun növü",
++ "arrowtype_sharp": "Düz ox",
++ "arrowtype_round": "Əyri ox",
++ "arrowtype_elbowed": "Bucaqlı ox",
++ "clearCanvas": "Lövhəni təmizlə",
++ "toggleGrid": "Tor",
++ "showFonts": "Şrift seç",
++ "zoomToFitViewport": "Ekrana sığışdır",
++ "zoomToFitSelection": "Seçilənə yaxınlaş",
++ "zoomToFit": "Hamısını göstər",
++ "autoResize": "Mətnin eni özü dəyişsin",
++ "copyElementLink": "Fiqurun linkini kopyala",
++ "linkToElement": "Fiqura link",
++ "wrapSelectionInFrame": "Çərçivəyə al"
++};
++var library = {};
++var buttons = {
++ "clearReset": "Lövhəni təmizlə",
++ "copyToClipboard": "Kopyala",
++ "close": "Bağla",
++ "scrollBackToContent": "Çəkilənlərə qayıt",
++ "zoomIn": "Yaxınlaş",
++ "zoomOut": "Uzaqlaş",
++ "resetZoom": "Ölçünü sıfırla",
++ "menu": "Menyu",
++ "done": "Hazırdır",
++ "edit": "Düzəlt",
++ "undo": "Geri al",
++ "redo": "Təkrarla",
++ "fullScreen": "Tam ekran",
++ "zenMode": "Sakit rejim",
++ "objectsSnapMode": "Fiqurlara yapış",
++ "exitZenMode": "Sakit rejimdən çıx",
++ "cancel": "Ləğv et",
++ "clear": "Təmizlə",
++ "remove": "Sil",
++ "submit": "Göndər",
++ "confirm": "Təsdiqlə",
++ "copyLink": "Linki kopyala"
++};
++var alerts = {
++ "clearReset": "Lövhə hamı üçün təmizlənsin?"
++};
++var errors = {
++ "unsupportedFileType": "Bu fayl növü olmur.",
++ "imageInsertError": "Şəkil əlavə olunmadı.",
++ "imageToolNotSupported": "Şəkil əlavə etmək bağlıdır.",
++ "brave_measure_text_error": {
++  "line1": "",
++  "line2": "",
++  "line3": "",
++  "line4": ""
++ },
++ "libraryElementTypeError": {
++  "embeddable": "",
++  "iframe": "",
++  "image": ""
++ },
++ "asyncPasteFailedOnRead": "Yapışdırmaq alınmadı.",
++ "asyncPasteFailedOnParse": "Yapışdırmaq alınmadı.",
++ "copyToSystemClipboardFailed": "Kopyalamaq alınmadı."
++};
++var toolBar = {
++ "selection": "Seçim",
++ "rectangle": "Düzbucaqlı",
++ "diamond": "Romb",
++ "ellipse": "Ellips",
++ "arrow": "Ox",
++ "line": "Xətt",
++ "freedraw": "Qələm",
++ "text": "Mətn",
++ "library": "Kitabxana",
++ "lock": "Çəkəndən sonra alət seçili qalsın",
++ "penMode": "Qələm rejimi, barmaq çəkmir",
++ "link": "Fiqura link əlavə et",
++ "eraser": "Pozan",
++ "frame": "Çərçivə",
++ "magicframe": "Eskizdən kod",
++ "embeddable": "Veb səhifə",
++ "laser": "Lazer göstərici",
++ "hand": "Lövhəni sürüşdür",
++ "extraTools": "Digər alətlər",
++ "mermaidToExcalidraw": "Mermaid diaqramı"
++};
++var headings = {};
++var hints = {
++ "canvasPanning": "Lövhəni sürüşdürmək üçün boşluq düyməsini basıb çək",
++ "linearElement": "Nöqtə qoymaq üçün bas, düz xətt üçün çək",
++ "freeDraw": "Basıb çək, bitirəndə burax",
++ "text": "Seçim alətində iki dəfə basmaqla da mətn yazmaq olur",
++ "text_selected": "Düzəltmək üçün iki dəfə bas və ya ENTER",
++ "text_editing": "Bitirmək üçün Escape və ya CtrlOrCmd+ENTER",
++ "linearElementMulti": "Bitirmək üçün son nöqtəyə bas, Escape və ya Enter",
++ "lockAngle": "SHIFT bucağı saxlayır",
++ "resize": "SHIFT nisbəti saxlayır,\nALT ortadan böyüdür",
++ "rotate": "SHIFT bucağı pillə ilə dəyişir",
++ "lineEditor_info": "Nöqtələri düzəltmək üçün CtrlOrCmd + Enter",
++ "lineEditor_pointSelected": "Delete nöqtəni silir,\nCtrlOrCmd+D surətini çıxarır",
++ "lineEditor_nothingSelected": "Düzəltmək üçün nöqtə seç,\nyeni nöqtə üçün Alt ilə bas",
++ "bindTextToElement": "Mətn yazmaq üçün Enter",
++ "deepBoxSelect": "CtrlOrCmd iç-içə olanı seçir",
++ "eraserRevert": "Alt silinəcəkləri geri qaytarır",
++ "disableSnapping": "CtrlOrCmd yapışmanı söndürür",
++ "arrowTool": "Nöqtə qoymaq üçün bas, düz ox üçün çək. Oxun növü: {{arrowShortcut}}",
++ "createFlowchart": "Sxem qurmaq üçün CtrlOrCmd və ox düyməsi",
++ "dismissSearch": "Axtarışı Escape bağlayır"
++};
++var canvasError = {};
++var errorSplash = {};
++var roomDialog = {};
++var errorDialog = {};
++var exportDialog = {};
++var helpDialog = {};
++var clearCanvasDialog = {
++ "title": "Lövhəni təmizlə"
++};
++var publishDialog = {
++ "placeholder": {
++  "authorName": "",
++  "libraryName": "",
++  "libraryDesc": "",
++  "githubHandle": "",
++  "twitterHandle": "",
++  "website": ""
++ },
++ "errors": {
++  "required": "",
++  "website": ""
++ }
++};
++var publishSuccessDialog = {};
++var confirmDialog = {};
++var imageExportDialog = {
++ "label": {
++  "withBackground": "",
++  "onlySelected": "",
++  "darkMode": "",
++  "embedScene": "",
++  "scale": "",
++  "padding": ""
++ },
++ "tooltip": {
++  "embedScene": ""
++ },
++ "title": {
++  "exportToPng": "",
++  "exportToSvg": "",
++  "copyPngToClipboard": ""
++ },
++ "button": {
++  "exportToPng": "",
++  "exportToSvg": "",
++  "copyPngToClipboard": ""
++ }
++};
++var encrypted = {};
++var stats = {
++ "angle": "Bucaq",
++ "height": "Hündürlük",
++ "selected": "Seçilib",
++ "title": "Xassələr",
++ "total": "Cəmi",
++ "width": "En",
++ "shapes": "Fiqurlar",
++ "generalStats": "Ümumi",
++ "elementProperties": "Fiqurun xassələri"
++};
++var toast = {
++ "copyStyles": "Görünüş kopyalandı.",
++ "copyToClipboard": "Kopyalandı.",
++ "canvas": "lövhə",
++ "selection": "seçilən",
++ "unableToEmbed": "Bu ünvanı əlavə etmək olmur.",
++ "elementLinkCopied": "Link kopyalandı"
++};
++var colors = {
++ "transparent": "Şəffaf",
++ "black": "Qara",
++ "white": "Ağ",
++ "red": "Qırmızı",
++ "pink": "Çəhrayı",
++ "grape": "Üzüm rəngi",
++ "violet": "Bənövşəyi",
++ "gray": "Boz",
++ "blue": "Göy",
++ "cyan": "Mavi",
++ "teal": "Firuzəyi",
++ "green": "Yaşıl",
++ "yellow": "Sarı",
++ "orange": "Narıncı",
++ "bronze": "Bürünc"
++};
++var welcomeScreen = {
++ "app": {
++  "center_heading": "",
++  "center_heading_plus": "",
++  "menuHint": ""
++ },
++ "defaults": {
++  "menuHint": "",
++  "center_heading": "",
++  "toolbarHint": "",
++  "helpHint": ""
++ }
++};
++var colorPicker = {
++ "mostUsedCustomColors": "Çox işlənən rənglər",
++ "colors": "Rənglər",
++ "shades": "Tonlar",
++ "hexCode": "Rəng kodu",
++ "noShades": "Bu rəngin tonları yoxdur"
++};
++var overwriteConfirm = {
++ "action": {
++  "exportToImage": {
++   "title": "",
++   "button": "",
++   "description": ""
++  },
++  "saveToDisk": {
++   "title": "",
++   "button": "",
++   "description": ""
++  },
++  "excalidrawPlus": {
++   "title": "",
++   "button": "",
++   "description": ""
++  }
++ },
++ "modal": {
++  "loadFromFile": {
++   "title": "",
++   "button": "",
++   "description": ""
++  },
++  "shareableLink": {
++   "title": "",
++   "button": "",
++   "description": ""
++  }
++ }
++};
++var mermaid = {};
++var quickSearch = {
++ "placeholder": "Axtar"
++};
++var fontList = {
++ "sceneFonts": "Bu lövhədə",
++ "availableFonts": "Şriftlər",
++ "empty": "Şrift tapılmadı"
++};
++var az = { labels, library, buttons, alerts, errors, toolBar, headings, hints, canvasError, errorSplash, roomDialog, errorDialog, exportDialog, helpDialog, clearCanvasDialog, publishDialog, publishSuccessDialog, confirmDialog, imageExportDialog, encrypted, stats, toast, colors, welcomeScreen, colorPicker, overwriteConfirm, mermaid, quickSearch, fontList };
++export { labels, library, buttons, alerts, errors, toolBar, headings, hints, canvasError, errorSplash, roomDialog, errorDialog, exportDialog, helpDialog, clearCanvasDialog, publishDialog, publishSuccessDialog, confirmDialog, imageExportDialog, encrypted, stats, toast, colors, welcomeScreen, colorPicker, overwriteConfirm, mermaid, quickSearch, fontList, az as default };

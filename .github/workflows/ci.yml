@@ -1,0 +1,34 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: sehne, POSTGRES_PASSWORD: sehne_local, POSTGRES_DB: sehne }
+        ports: ['5433:5432']
+        options: --health-cmd "pg_isready -U sehne" --health-interval 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://sehne:sehne_local@127.0.0.1:5433/sehne
+      AUTH_SECRET: only-for-ci-0123456789abcdef0123456789
+      TICKET_SECRET: only-for-ci-ticket-0123456789abcdef01234
+      SEED_PASSWORD: only-for-ci-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i -g pnpm@12.30.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @sehne/shared build
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @sehne/api migrate
+      - run: pnpm build
+      - run: pnpm audit --prod
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e

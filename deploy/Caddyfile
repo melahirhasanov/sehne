@@ -1,0 +1,20 @@
+# /etc/caddy/Caddyfile. sehne.example ünvanlarını öz domeninlə əvəz et. Https sertifikatını Caddy özü alır və yeniləyir.
+sehne.example {
+	encode zstd gzip
+	# API və canlı yeniləmələr (WebSocket) birbaşa API-yə gedir.
+	handle /api/* {
+		reverse_proxy 127.0.0.1:4000
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+}
+
+www.sehne.example {
+	redir https://sehne.example{uri} permanent
+}
+
+# Video dərs serveri (LiveKit). LIVEKIT_URL=wss://video.sehne.example
+video.sehne.example {
+	reverse_proxy 127.0.0.1:7880
+}
