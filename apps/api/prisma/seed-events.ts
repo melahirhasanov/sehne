@@ -28,16 +28,25 @@ const EVENTS: Sample[] = [
   { title: t('Səhnə işığı necə qurulur', '', ''), summary: t('Zal işıqçısı ilə praktik dərs.', '', ''), description: EMPTY_TEXT, type: 'master-klass', format: 'LIVE', day: 70, hour: 12, length: 2, venue: 0, guests: [], draft: true },
 ];
 
+/** Yalnız nümunə qonaq və məkanlar varsa, yarımçıq qalmış əvvəlki cəhddir: davam etmək olar. */
+export async function onlySamples(prisma: PrismaService): Promise<boolean> {
+  const [events, speakers, venues] = await Promise.all([prisma.event.count(), prisma.speaker.count({ where: { slug: { notIn: GUESTS.map(({ name }) => slugify(name.az)) } } }), prisma.venue.findMany({ select: { name: true } })]);
+  return events + speakers === 0 && venues.every(({ name }) => VENUES.some((sample) => sample.name.az === (name as Localized).az));
+}
+
 export async function seedEvents(prisma: PrismaService, media: MediaService, poster: Buffer): Promise<number> {
-  const guests: { id: string }[] = [];
-  for (const { name, role, bio } of GUESTS) guests.push(await prisma.speaker.create({ data: { slug: slugify(name.az), name, role, bio, links: [], searchText: searchText(name, role) } }));
-  const venues = [];
-  for (const { halls, ...venue } of VENUES) {
-    venues.push(await prisma.venue.create({ data: { ...venue, searchText: searchText(venue.name, venue.address), halls: { create: halls.map((name, position) => ({ name, position, capacity: position ? 80 : 300 })) } }, include: { halls: { orderBy: { position: 'asc' } } } }));
-  }
-  const types = new Map((await prisma.eventType.findMany()).map((type) => [type.slug, type.id]));
+  // Fayl anbarı işləmirsə, bazaya heç nə yazılmamış dayanır.
   const cover = await media.upload(poster);
   await media.setAlt(cover.id, t('Qırmızı pərdəli teatr səhnəsi', 'Театральная сцена с красным занавесом', 'A theatre stage with a red curtain'));
+  const guests: { id: string }[] = [];
+  for (const { name, role, bio } of GUESTS) guests.push(await prisma.speaker.upsert({ where: { slug: slugify(name.az) }, update: {}, create: { slug: slugify(name.az), name, role, bio, links: [], searchText: searchText(name, role) } }));
+  const venues = [];
+  for (const { halls, ...venue } of VENUES) {
+    const include = { halls: { orderBy: { position: 'asc' } } } as const;
+    const found = await prisma.venue.findFirst({ where: { name: { equals: venue.name } }, include });
+    venues.push(found ?? await prisma.venue.create({ data: { ...venue, searchText: searchText(venue.name, venue.address), halls: { create: halls.map((name, position) => ({ name, position, capacity: position ? 80 : 300 })) } }, include }));
+  }
+  const types = new Map((await prisma.eventType.findMany()).map((type) => [type.slug, type.id]));
 
   const today = new Date(Date.now() + 4 * 3_600_000).toISOString().slice(0, 10);
   for (const item of EVENTS) {

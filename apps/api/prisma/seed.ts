@@ -11,7 +11,7 @@ import { MediaService } from '../src/media/media.service.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 import { seedCourses } from './seed-courses.js';
 import { seedQuizzes } from './seed-quizzes.js';
-import { seedEvents, seedSales } from './seed-events.js';
+import { onlySamples, seedEvents, seedSales } from './seed-events.js';
 import { seedArchive, seedRequests, seedSigning } from './seed-extras.js';
 
 const PEOPLE: [email: string, name: string, role: Role][] = [
@@ -48,7 +48,7 @@ try {
     await prisma.parentStudent.create({ data: { parentId: ids.get('valideyn@sehne.test')!, studentId: ids.get('sagird@sehne.test')! } });
     console.log(`${PEOPLE.length} nümunə hesab yaradıldı. Şifrə: .env faylında SEED_PASSWORD.`);
   }
-  if ((await prisma.event.count()) + (await prisma.venue.count()) + (await prisma.speaker.count()) === 0) {
+  if (await onlySamples(prisma)) {
     const poster = await readFile(fileURLToPath(new URL('../../web/assets/posters/hall.webp', import.meta.url)));
     console.log(`${await seedEvents(prisma, new MediaService(prisma, new FileStore(loadEnv())), poster)} nümunə tədbir yaradıldı.`);
   }

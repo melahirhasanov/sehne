@@ -36,6 +36,8 @@ beforeAll(async () => {
       for (const [key, value] of form.entries()) if (typeof value === 'string') params[key] = value; else file = Buffer.from(await value.arrayBuffer());
       if (!signedRight(params)) return reply(401);
       const id = params.public_id!;
+      // Əsl Cloudinary də uzantısız "raw" adı rədd edir.
+      if (!/\.[a-z]+$/.test(id)) return reply(400);
       if (url.pathname === '/v1_1/bulud/raw/upload') {
         if (file!.length > 10 * 1024 * 1024) return reply(400);
         kept.set(id, file!);
@@ -57,7 +59,7 @@ const store = () => new FileStore({ ...loadEnv(), MEDIA_DIR: dir, CLOUDINARY_URL
 it('disk silinəndə 20 MB-lıq fayl hissələrdən eyni ilə qayıdır, eyni anda istənəndə bir dəfə yüklənir', async () => {
   const data = Buffer.alloc(20 * 1024 * 1024, 'Səhnə 123 ');
   await store().save('files/boyuk.pdf', data);
-  expect([...kept.keys()].sort()).toEqual(['sehne/files/boyuk.0', 'sehne/files/boyuk.1', 'sehne/files/boyuk.2']);
+  expect([...kept.keys()].sort()).toEqual(['sehne/files/boyuk-0.dat', 'sehne/files/boyuk-1.dat', 'sehne/files/boyuk-2.dat']);
   await rm(dir, { recursive: true });
   const fresh = store();
   calls = 0;
@@ -75,7 +77,7 @@ it('olmayan və uydurma fayl gəlmir, silinən fayl hər iki yerdən gedir', asy
   await files.save('course/a', Buffer.from('a'));
   await rm(files.path('course/a'));
   await files.remove('course/a');
-  expect(kept.has('sehne/course/a.0')).toBe(false);
+  expect(kept.has('sehne/course/a-0.dat')).toBe(false);
   expect(await files.ready('course/a')).toBe(false);
 });
 

@@ -7,6 +7,8 @@ import { ENV, type Env } from '../config/env.js';
 /** Cloudinary-nin pulsuz planında bir fayl 10 MB-dan böyük ola bilmir, ona görə fayl hissələrə bölünür. */
 const PART = 8 * 1024 * 1024;
 const TIMEOUT = 60_000;
+/** Səbəbi Cloudinary başlıqda yazır. İçində açar olmur. */
+const refused = async (what: string, answer: Response) => new Error(`Cloudinary faylı ${what}: ${answer.status} ${answer.headers.get('x-cld-error') ?? (await answer.text().catch(() => '')).slice(0, 300)}`);
 
 /**
  * Yüklənən faylların yeri. CLOUDINARY_URL boşdursa, yalnız MEDIA_DIR. Doludursa, əsas nüsxə Cloudinary-dədir,
@@ -57,9 +59,9 @@ export class FileStore {
         count.writeUInt32BE(parts);
         const form = new FormData();
         for (const [key, value] of Object.entries(this.signed({ public_id: this.id(name, index), type: 'authenticated', overwrite: 'true' }))) form.set(key, value);
-        form.set('file', new Blob(index ? [data] : [count, data]), 'fayl.bin');
+        form.set('file', new Blob(index ? [data] : [count, data]), 'fayl.dat');
         const answer = await fetch(`${this.cloud.api}/upload`, { method: 'POST', body: form, signal: AbortSignal.timeout(TIMEOUT) });
-        if (!answer.ok) throw new Error(`Cloudinary faylı qəbul etmədi: ${answer.status}`);
+        if (!answer.ok) throw await refused('qəbul etmədi', answer);
       }
     } finally {
       await file.close();
@@ -105,7 +107,7 @@ export class FileStore {
     const query = new URLSearchParams(this.signed({ public_id: this.id(name, index), type: 'authenticated' }));
     const answer = await fetch(`${this.cloud!.api}/download?${query}`, { signal: AbortSignal.timeout(TIMEOUT) });
     if (answer.status === 404) return null;
-    if (!answer.ok) throw new Error(`Cloudinary faylı vermədi: ${answer.status}`);
+    if (!answer.ok) throw await refused('vermədi', answer);
     return Buffer.from(await answer.arrayBuffer());
   }
 
@@ -115,15 +117,15 @@ export class FileStore {
       const parts = size === null ? ((await this.part(name, 0))?.readUInt32BE() ?? 0) : Math.max(1, Math.ceil(size / PART));
       for (let index = 0; index < parts; index++) {
         const answer = await fetch(`${this.cloud.api}/destroy`, { method: 'POST', body: new URLSearchParams(this.signed({ public_id: this.id(name, index), type: 'authenticated', invalidate: 'true' })), signal: AbortSignal.timeout(TIMEOUT) });
-        if (!answer.ok) throw new Error(`Cloudinary faylı silmədi: ${answer.status}`);
+        if (!answer.ok) throw await refused('silmədi', answer);
       }
     }
     await rm(this.path(name), { force: true });
   }
 
-  /** Uzantı yazılmır: Cloudinary bəzi tipləri (PDF) uzantıya görə bağlayır. */
+  /** Cloudinary "raw" faylın adında uzantı tələb edir. Əsl uzantı yazılmır: bəzi tipləri (PDF) ona görə bağlayır. */
   private id(name: string, index: number) {
-    return `sehne/${name.replace(/\.[a-z]+$/, '')}.${index}`;
+    return `sehne/${name.replace(/\.[a-z]+$/, '')}-${index}.dat`;
   }
   private signed(params: Record<string, string>): Record<string, string> {
     const all: Record<string, string> = { ...params, timestamp: String(Math.floor(Date.now() / 1000)) };
