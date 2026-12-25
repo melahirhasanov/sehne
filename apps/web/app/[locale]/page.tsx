@@ -42,7 +42,7 @@ export default async function HomePage() {
             const base = own[section.kind];
             const [text, button, href] = [section.text || base.text, section.button || base.button, section.href || base.href];
             return (
-              <section key={index} id={section.kind === 'text' ? undefined : section.kind} className={cn('px-5 py-16 sm:px-10 lg:py-24', index % 2 === 1 && 'bg-surface')}>
+              <section key={index} id={section.kind === 'text' ? undefined : section.kind} className={cn('px-5 py-12 sm:px-10 lg:py-16', index % 2 === 1 && 'bg-surface')}>
                 <div className={cn(section.image && 'grid gap-x-14 gap-y-8 lg:grid-cols-2')}>
                   <div className="min-w-0">
                     <h2 className="max-w-[18ch] text-4xl break-words sm:text-6xl">{section.title || base.title}</h2>

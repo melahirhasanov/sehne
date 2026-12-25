@@ -5,6 +5,8 @@
     "brand": "Səhnə"
   },
   "nav": {
+    "light": "Gündüz rejiminə keç",
+    "dark": "Gecə rejiminə keç",
     "brand": "Səhnə",
     "label": "Əsas menyu",
     "skip": "Məzmuna keç",

@@ -56,7 +56,7 @@ function Curtain({ progress }: { progress: Progress }) {
     if (left.current) left.current.scale.x = MathUtils.damp(left.current.scale.x, scale, 6, delta);
     if (right.current) right.current.scale.x = MathUtils.damp(right.current.scale.x, -scale, 6, delta);
   });
-  const material = <meshLambertMaterial color="#c21a38" side={DoubleSide} />;
+  const material = <meshPhysicalMaterial color="#87142f" roughness={0.92} sheen={0.65} sheenColor="#da6775" side={DoubleSide} />;
   return (
     <group position={[0, HEIGHT / 2, 0.4]}>
       <group ref={left} position-x={-HALF - 0.7}><mesh geometry={geometry}>{material}</mesh></group>
@@ -146,8 +146,8 @@ function House() {
       ))}
       <mesh position={[0, 10.6, 0.9]}><boxGeometry args={[24, 5.4, 1]} />{wall}</mesh>
       <mesh position={[0, 7.95, 1.1]}><boxGeometry args={[15.2, 0.34, 0.9]} />{trim}</mesh>
-      <mesh position={[0, -0.25, -1]}><boxGeometry args={[14.6, 0.9, 6.4]} /><meshLambertMaterial color="#7a4326" /></mesh>
-      <mesh position={[0, 4, -4.2]}><planeGeometry args={[17, 9]} /><meshLambertMaterial color="#c5432f" emissive="#5c1210" /></mesh>
+      <mesh position={[0, -0.25, -1]}><boxGeometry args={[14.6, 0.9, 6.4]} /><meshStandardMaterial roughness={0.54} color="#78492d" /></mesh>
+      <mesh position={[0, 4, -4.2]}><planeGeometry args={[17, 9]} /><meshLambertMaterial color="#652439" emissive="#260d18" /></mesh>
       <mesh position={[0, 3.1, 21]} rotation-x={-Math.PI / 2 - 0.21}><planeGeometry args={[44, 32]} /><meshLambertMaterial color="#5a1420" /></mesh>
       <mesh position={[0, -0.12, 3.8]} rotation-x={-Math.PI / 2}><planeGeometry args={[44, 5]} /><meshLambertMaterial color="#5a1420" /></mesh>
       <pointLight position={[0, 5.6, -1.6]} color="#ffc98a" intensity={26} distance={12} />
@@ -176,16 +176,16 @@ function CameraMove({ progress }: { progress: Progress }) {
   return null;
 }
 
-type Props = SceneControls & { progress: Progress; kind: StageKind; /** Növbəti tədbir yoxdursa, afişa asılmır. */ poster?: PosterText; onOpen?: () => void };
+type Props = SceneControls & { daylight?: boolean; progress: Progress; kind: StageKind; /** Növbəti tədbir yoxdursa, afişa asılmır. */ poster?: PosterText; onOpen?: () => void };
 
-export default function HallScene({ progress, kind, poster, onOpen, ...controls }: Props) {
+export default function HallScene({ daylight, progress, kind, poster, onOpen, ...controls }: Props) {
   const warm = useRef(4);
   const rewarm = useCallback(() => { warm.current = 4; }, []);
   return (
     <StageCanvas {...controls} camera={{ fov: 42, position: [0, 4.9, 16], near: 0.5, far: 60 }}>
       <color attach="background" args={['#1d040a']} />
       <fog attach="fog" args={['#1d040a', 18, 38]} />
-      <hemisphereLight args={['#ffb3a0', '#6b1626', 2.1]} />
+      <hemisphereLight args={daylight ? ['#fff3db', '#af7864', 2.65] : ['#ffd8bb', '#5d1627', 1.8]} />
       <House />
       <Behind progress={progress} warm={warm}>
         <StageSet kind={kind} />

@@ -44,8 +44,6 @@
 .hall-pin { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; }
 .hall-open { opacity: calc(1 - var(--p, 0) * 3.2); transform: translateY(calc(var(--p, 0) * -4rem)); }
 .hall-next { opacity: calc((var(--p, 0) - 0.62) * 4); }
-/* Açıq səhnə işıqlıdır: menyu oxunsun deyə altı tündləşir. */
-.hall-top { background: color-mix(in srgb, var(--bg) calc(clamp(0, (var(--p, 0) - 0.2) * 3, 1) * 90%), transparent); }
 /* 3D yoxdursa, pərdənin yerinə açıq səhnənin şəkli gəlir. */
 .hall-still { opacity: calc((var(--p, 0) - 0.15) * 2.2); }
 
@@ -76,3 +74,19 @@
 /* Lövhənin öz kitabxanası bizdə yoxdur, başlıqları da adi yazı ilə olsun. */
 .board .sidebar-trigger { display: none !important; }
 .board .excalidraw :is(h1, h2, h3, legend) { font-family: var(--body), sans-serif; font-stretch: normal; letter-spacing: normal; }
+
+/* Pərdə üzərində başlıq hər iki rejimdə açıq qalır. */
+.hall-top { background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(12px); }
+[data-mode='light'] .hall-top { background: var(--bg); }
+.hall-open { text-shadow: 0 2px 16px rgb(0 0 0 / 50%); }
+.hall-open a { text-shadow: none; }
+.hall-pin > .stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse, rgb(30 3 10 / 48%), transparent 66%), linear-gradient(transparent 68%, rgb(21 4 8 / 55%));
+  opacity: calc(1 - var(--p, 0) * 2);
+}
+.hall-pin .stage-poster { filter: saturate(.74) brightness(.84); }
+[data-mode='light'] .hall-pin .stage-poster { filter: saturate(.73); }

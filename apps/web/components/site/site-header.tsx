@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { getPathname, Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
+import { ThemeSwitch } from './site-theme';
 import { AnyLink, useSite } from './site-context';
 
 const LINKS = [{ href: '/tedbirler', key: 'events' }, { href: '/qonaqlar', key: 'guests' }, { href: '/arxiv', key: 'archive' }, { href: '/kurslar', key: 'courses' }] as const;
@@ -39,16 +40,16 @@ export function SiteHeader({ className }: { className?: string }) {
   const pathname = usePathname();
   const { banner, pages } = useSite();
   return (
-    <header className={cn('flex flex-wrap items-center gap-x-6 px-5 py-3 font-medium sm:px-10', className)}>
+    <header className={cn('flex flex-wrap items-center gap-x-2 sm:gap-x-6 px-5 py-3 font-medium sm:px-10', className)}>
       {banner && <p role="region" aria-label={t('banner')} className="-mx-5 -mt-3 mb-3 w-[calc(100%+2.5rem)] bg-accent px-5 py-2.5 text-on-accent sm:-mx-10 sm:w-[calc(100%+5rem)] sm:px-10 print:hidden">{banner.href ? <AnyLink href={banner.href} className="underline underline-offset-4 hover:no-underline">{banner.text}</AnyLink> : banner.text}</p>}
       <Link href="/" className="display inline-flex min-h-11 items-center text-2xl">{t('brand')}</Link>
-      <nav aria-label={t('label')} className="order-last flex w-full flex-wrap gap-x-5 md:order-none md:w-auto md:gap-x-6">
+      <nav aria-label={t('label')} className="order-last flex w-full flex-wrap gap-x-3 text-sm sm:gap-x-5 sm:text-base md:order-none md:w-auto md:gap-x-6">
         {LINKS.map(({ href, key }) => <Link key={key} href={href} aria-current={pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined} className={item}>{t(key)}</Link>)}
         <Link href={ORGANIZE.href} aria-current={pathname === ORGANIZE.href ? 'page' : undefined} className={cn(item, 'max-lg:hidden')}>{t(ORGANIZE.key)}</Link>
         {pages.filter((page) => page.inMenu).map((page) => <Link key={page.slug} href={`/${page.slug}`} aria-current={pathname === `/${page.slug}` ? 'page' : undefined} className={cn(item, 'max-lg:hidden')}>{page.title}</Link>)}
         <NextLink href="/daxil-ol" className={cn(item, 'font-semibold md:hidden')}>{t('login')}</NextLink>
       </nav>
-      <div className="ml-auto flex items-center gap-x-4"><Languages /><NextLink href="/daxil-ol" className={cn(item, 'font-semibold max-md:hidden')}>{t('login')}</NextLink></div>
+      <div className="ml-auto flex items-center gap-x-1 lg:gap-x-4"><ThemeSwitch /><Languages /><NextLink href="/daxil-ol" className={cn(item, 'font-semibold max-md:hidden')}>{t('login')}</NextLink></div>
     </header>
   );
 }

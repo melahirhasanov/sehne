@@ -5,6 +5,8 @@
     "brand": "Səhnə"
   },
   "nav": {
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode",
     "brand": "Səhnə",
     "label": "Main menu",
     "skip": "Skip to content",

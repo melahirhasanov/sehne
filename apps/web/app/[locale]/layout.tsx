@@ -7,7 +7,8 @@ import { SITE_MESSAGES } from '@/i18n/messages';
 import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/seo';
 import { getSite } from '@/lib/site-api';
-import { themeStyle } from '@/lib/theme';
+import { cookies } from 'next/headers';
+import { SiteBody } from '@/components/site/site-theme';
 import { fontVariables } from '../fonts';
 import '../globals.css';
 
@@ -19,10 +20,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SiteLayout({ children, params }: LayoutProps<'/[locale]'>) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const site = await getSite(locale);
+  const [site, preferences] = await Promise.all([getSite(locale), cookies()]);
+  const mode = preferences.get('sehne-mode')?.value === 'light' ? 'light' : 'dark';
   return (
     <html lang={locale} className={fontVariables} data-scroll-behavior="smooth">
-      <body className="theme" style={themeStyle('dark')}><NextIntlClientProvider messages={SITE_MESSAGES[locale]}><SiteProvider site={site}>{children}</SiteProvider></NextIntlClientProvider></body>
+      <SiteBody initial={mode}><NextIntlClientProvider messages={SITE_MESSAGES[locale]}><SiteProvider site={site}>{children}</SiteProvider></NextIntlClientProvider></SiteBody>
     </html>
   );
 }

@@ -22,7 +22,7 @@ export type Tokens = {
 /** Rənglərin yeganə mənbəyi. Kontrast theme.test.ts-də yoxlanır, istifadə qaydası DESIGN.md-dədir. */
 export const TOKENS: Record<Mode, Tokens> = {
   dark: { bg: '#2b0710', surface: '#3d0d19', ink: '#ffeae0', muted: '#e0a9a2', line: '#a85a62', accent: '#ffbd5c', onAccent: '#2b0710', good: '#8fdcae', warn: '#ffcf7d', bad: '#ffaba0', series1: '#c9821a', series2: '#4a90d9' },
-  light: { bg: '#f9dfdc', surface: '#fff3f1', ink: '#36070f', muted: '#7a3540', line: '#a9626b', accent: '#981430', onAccent: '#fff3f1', good: '#0c5c38', warn: '#744600', bad: '#a4131f', series1: '#b3203f', series2: '#2a6fb0' },
+  light: { bg: '#faf5ea', surface: '#fffdf8', ink: '#36070f', muted: '#70484a', line: '#a9626b', accent: '#981430', onAccent: '#fffdf8', good: '#0c5c38', warn: '#744600', bad: '#a4131f', series1: '#b3203f', series2: '#2a6fb0' },
 };
 
 export function themeStyle(mode: Mode): CSSProperties {

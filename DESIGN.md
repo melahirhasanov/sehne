@@ -6,11 +6,11 @@
 
 | Hissə | Rejim | 3D və hərəkət |
 |---|---|---|
-| Tədbirlər (açıq sayt) | Həmişə tünd | Tam səhnə: pərdə, işıq, kreslolar |
+| Tədbirlər (açıq sayt) | İlk açılışda tünd, gündüz rejimi seçilə bilər | Tam səhnə: pərdə, işıq, kreslolar |
 | Kurs | Susmaya görə açıq, istifadəçi tündə keçirə bilər | Yalnız nailiyyət anında kiçik hərəkət |
 | Admin | Susmaya görə açıq, istifadəçi tündə keçirə bilər | Yoxdur |
 
-Kurs açıqdır, çünki gündüz, saatlarla oxunur. Tədbir tünddür, çünki zal qaranlıqdır.
+Kurs açıqdır, çünki gündüz, saatlarla oxunur. Sayt rejimi bir il brauzerdə saxlanılır. Səhnənin üzərində başlıq hər iki rejimdə açıq rəngdədir.
 
 ## Rəng
 
@@ -18,10 +18,10 @@ Mənbə: `apps/web/lib/theme.ts`. Komponentdə hex yazılmır, yalnız token (`b
 
 | Token | Tünd | Açıq | Nə üçün |
 |---|---|---|---|
-| `bg` | `#2b0710` | `#f9dfdc` | Səhifə fonu |
-| `surface` | `#3d0d19` | `#fff3f1` | Bölmə, sahə |
+| `bg` | `#2b0710` | `#faf5ea` | Səhifə fonu |
+| `surface` | `#3d0d19` | `#fffdf8` | Bölmə, sahə |
 | `ink` | `#ffeae0` | `#36070f` | Mətn |
-| `muted` | `#e0a9a2` | `#7a3540` | İkinci dərəcəli mətn |
+| `muted` | `#e0a9a2` | `#70484a` | İkinci dərəcəli mətn |
 | `line` | `#a85a62` | `#a9626b` | Xətt, çərçivə |
 | `accent` | `#ffbd5c` | `#981430` | Əsas düymə, seçilmiş vəziyyət |
 | `series1`, `series2` | `#c9821a`, `#4a90d9` | `#b3203f`, `#2a6fb0` | Yalnız qrafik. Rəng korluğu üçün yoxlanıb |
